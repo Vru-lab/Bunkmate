@@ -40,7 +40,7 @@ const STATUS_CARDS = [
     key: "unverified",
     icon: KeyRound,
     title: "Unverified",
-    body: "Browse-only, limited access.",
+    body: "Basic access, limited features.",
     highlight: false,
   },
 ];
@@ -214,7 +214,7 @@ export default function Signup() {
                       <KeyRound className={`h-4 w-4 ${verificationLevel === "unverified" ? "text-[#7c3aed]" : "text-muted-foreground"}`} />
                       <span className="text-sm font-medium">Unverified</span>
                     </div>
-                    <p className="text-[11px] text-muted-foreground">Browse only · Any email</p>
+                    <p className="text-[11px] text-muted-foreground">Basic access · Limited features</p>
                   </button>
                 </div>
                 {verificationLevel === "unverified" && (

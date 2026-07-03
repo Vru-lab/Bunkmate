@@ -37,7 +37,7 @@ const AVATAR_PINS = [
   "https://images.unsplash.com/photo-1778110827669-4f16d6d91e8f?crop=entropy&cs=srgb&fm=jpg&ixlib=rb-4.1.0&q=80&w=100&h=100",
 ];
 
-const HERO_PHOTO = "https://customer-assets.emergentagent.com/job_9fc86538-ee74-4e04-8a19-110366018e2e/artifacts/l04fhiw4_image.png";
+const HERO_PHOTO = "https://images.unsplash.com/photo-1496588152823-86ff7695e68f?auto=format&fit=crop&w=2000&q=90";
 const REFERRAL_PHOTO = "https://images.unsplash.com/photo-1644945581764-66b9e8ed4893?crop=entropy&cs=srgb&fm=jpg&ixlib=rb-4.1.0&q=85";
 
 const INFO_CARDS = [
@@ -134,13 +134,54 @@ export default function Home() {
           <div className="hidden lg:block absolute inset-y-0 right-0 w-[62%]">
             <img
               src={HERO_PHOTO}
-              alt="City skyline with student pins"
+              alt="City skyline at sunset"
               className="h-full w-full object-cover"
+              loading="eager"
               style={{
                 maskImage: "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.55) 20%, black 42%)",
                 WebkitMaskImage: "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.55) 20%, black 42%)",
               }}
             />
+            {/* Boston, MA pin (top-left) */}
+            <div className="absolute top-6 left-[18%] rounded-xl bg-white/95 backdrop-blur px-3 py-2 shadow-lg flex items-center gap-2">
+              <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#f3eefe]">
+                <MapPin className="h-3.5 w-3.5 text-[#7c3aed]" />
+              </div>
+              <div className="leading-tight">
+                <p className="text-[11px] font-semibold text-[#1a1035]">Boston, MA</p>
+                <p className="text-[9px] text-muted-foreground">2.1 miles away</p>
+              </div>
+            </div>
+            {/* Floating avatars */}
+            {AVATAR_PINS.map((src, i) => (
+              <div
+                key={i}
+                className="absolute h-11 w-11 rounded-full overflow-hidden ring-2 ring-white shadow-lg"
+                style={
+                  i === 0
+                    ? { top: "14%", left: "12%" }
+                    : i === 1
+                    ? { top: "8%", left: "48%" }
+                    : { bottom: "18%", left: "34%" }
+                }
+              >
+                <img src={src} className="h-full w-full object-cover" alt="" />
+              </div>
+            ))}
+            {/* Home icon center */}
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+              <div className="flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-[#7c3aed] to-[#4f46e5] shadow-2xl shadow-[#7c3aed]/50 ring-[6px] ring-white/40">
+                <HomeIcon className="h-7 w-7 text-white" />
+              </div>
+            </div>
+            {/* AI Match Score card */}
+            <div className="absolute bottom-6 right-6 rounded-xl bg-white/95 backdrop-blur px-3.5 py-2.5 shadow-lg flex items-end gap-3">
+              <div>
+                <p className="text-[10px] text-muted-foreground mb-0.5">AI Match Score</p>
+                <p className="font-serif text-2xl text-[#1a1035] leading-none">96%</p>
+              </div>
+              <TrendingUp className="h-5 w-5 text-[#7c3aed] mb-0.5" />
+            </div>
           </div>
 
           <div className="relative z-10 w-full lg:max-w-[46%] px-6 sm:px-8 lg:pl-10 py-8 lg:py-0">
