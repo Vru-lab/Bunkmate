@@ -1,3 +1,4 @@
+import re
 import uuid
 from datetime import datetime, timezone
 from fastapi import APIRouter, HTTPException, Depends
@@ -10,6 +11,18 @@ from seed_data import log_activity
 router = APIRouter(prefix="/api/auth", tags=["auth"])
 
 UNIVERSITIES = ["Harvard", "MIT", "BU", "Northeastern", "Tufts", "NYU", "UCLA", "Stanford", "Stevens", "Columbia", "Other"]
+
+
+def _validate_password(pw: str) -> None:
+    """Enforce the same rules the Bunkmate signup UI shows the user."""
+    if len(pw) < 6:
+        raise HTTPException(status_code=400, detail="Password must be at least 6 characters")
+    if not re.search(r"[A-Za-z]", pw):
+        raise HTTPException(status_code=400, detail="Password must contain at least one letter")
+    if not re.search(r"[0-9]", pw):
+        raise HTTPException(status_code=400, detail="Password must contain at least one number")
+    if not re.search(r"[^A-Za-z0-9]", pw):
+        raise HTTPException(status_code=400, detail="Password must contain at least one special character")
 
 
 class SignupBody(BaseModel):
@@ -38,6 +51,7 @@ def _public_user(user: dict) -> dict:
 
 @router.post("/signup")
 async def signup(body: SignupBody):
+    _validate_password(body.password)
     existing = await db.users.find_one({"email": body.email.lower()})
     if existing:
         raise HTTPException(status_code=400, detail="An account with this email already exists")

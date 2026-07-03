@@ -4,12 +4,14 @@ import api from "@/lib/api";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Send, MessageSquare } from "lucide-react";
+import { Send, MessageSquare, Search } from "lucide-react";
+import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
 
 export default function Messages() {
   const { user } = useAuth();
   const [threads, setThreads] = useState(null);
+  const [filter, setFilter] = useState("");
   const [activeThreadId, setActiveThreadId] = useState(null);
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState("");
@@ -20,7 +22,6 @@ export default function Messages() {
     try {
       const res = await api.get("/messages/threads");
       setThreads(res.data);
-      if (!activeThreadId && res.data.length) setActiveThreadId(res.data[0].id);
     } catch (e) {
       setThreads([]);
     }
@@ -40,14 +41,13 @@ export default function Messages() {
     loadThreads();
     const interval = setInterval(loadThreads, 30000);
     return () => clearInterval(interval);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
+    if (!activeThreadId) return;
     loadMessages(activeThreadId);
     const interval = setInterval(() => loadMessages(activeThreadId), 30000);
     return () => clearInterval(interval);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeThreadId]);
 
   useEffect(() => {
@@ -70,82 +70,135 @@ export default function Messages() {
   };
 
   const activeThread = threads?.find((t) => t.id === activeThreadId);
+  const filteredThreads = (threads || []).filter((t) =>
+    !filter.trim() ||
+    (t.other_user?.name || "").toLowerCase().includes(filter.toLowerCase()) ||
+    (t.listing_title || "").toLowerCase().includes(filter.toLowerCase())
+  );
 
   return (
-    <div className="h-[calc(100vh-56px)] flex">
-      <aside className="w-full sm:w-80 border-r flex flex-col shrink-0">
-        <div className="p-4 border-b">
-          <h1 className="font-serif text-xl">Messages</h1>
-        </div>
-        <div className="flex-1 overflow-y-auto">
-          {threads === null && <p className="p-4 text-sm text-muted-foreground">Loading...</p>}
-          {threads?.length === 0 && (
-            <div className="p-6 text-center text-sm text-muted-foreground">
-              <MessageSquare className="h-8 w-8 mx-auto mb-2 opacity-40" />
-              No messages yet. Message a host or roommate to start a conversation.
+    <div className="px-4 sm:px-6 lg:px-10 py-6 pb-6" data-testid="messages-page">
+      <div className="mb-4">
+        <h1 className="font-serif text-3xl mb-1">Messages</h1>
+        <p className="text-sm text-muted-foreground">Chat with hosts and potential roommates.</p>
+      </div>
+
+      <div className="rounded-2xl border bg-white shadow-[var(--shadow-soft)] overflow-hidden grid grid-cols-1 md:grid-cols-[320px_1fr]" style={{ minHeight: "70vh" }}>
+        {/* LEFT — conversation list */}
+        <aside className="border-r bg-[#faf8ff]/60 flex flex-col">
+          <div className="p-4 border-b bg-white">
+            <div className="relative">
+              <Search className="h-4 w-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
+              <Input
+                data-testid="messages-search-input"
+                value={filter}
+                onChange={(e) => setFilter(e.target.value)}
+                placeholder="Search conversations..."
+                className="pl-9 h-10 bg-[#faf8ff] border-[#eee9fb]"
+              />
+            </div>
+          </div>
+          <div className="flex-1 overflow-y-auto">
+            {threads === null && <p className="p-4 text-sm text-muted-foreground">Loading...</p>}
+            {threads?.length === 0 && (
+              <div className="p-6 text-center text-sm text-muted-foreground" data-testid="messages-empty-list">
+                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#f3eefe] mb-3">
+                  <MessageSquare className="h-5 w-5 text-[#7c3aed]" />
+                </div>
+                No messages yet. Message a host or roommate to start a conversation.
+              </div>
+            )}
+            {filteredThreads.map((t) => {
+              const isActive = activeThreadId === t.id;
+              return (
+                <button
+                  key={t.id}
+                  data-testid={`message-thread-${t.id}`}
+                  onClick={() => setActiveThreadId(t.id)}
+                  className={`flex w-full items-center gap-3 px-4 py-3 text-left border-b border-[#eee9fb]/70 transition-colors ${
+                    isActive ? "bg-[#f3eefe]" : "hover:bg-[#faf8ff]"
+                  }`}
+                >
+                  <Avatar className="h-10 w-10 ring-2 ring-white">
+                    <AvatarImage src={t.other_user?.avatar_url} alt={t.other_user?.name} />
+                    <AvatarFallback className="bg-[#f3eefe] text-[#7c3aed]">{t.other_user?.name?.[0]}</AvatarFallback>
+                  </Avatar>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center justify-between">
+                      <p className="text-sm font-medium truncate text-[#1a1035]">{t.other_user?.name}</p>
+                      {t.unread_count > 0 && (
+                        <span className="rounded-full bg-[#7c3aed] text-white text-[10px] font-bold px-1.5 py-0.5 min-w-[18px] text-center">
+                          {t.unread_count}
+                        </span>
+                      )}
+                    </div>
+                    {t.listing_title && <p className="text-xs text-[#7c3aed] truncate">{t.listing_title}</p>}
+                    <p className="text-xs text-muted-foreground truncate">{t.last_message_text || "No messages yet"}</p>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </aside>
+
+        {/* RIGHT — thread */}
+        <main className="flex flex-col min-w-0">
+          {!activeThread && (
+            <div className="flex-1 flex flex-col items-center justify-center px-6 py-12 text-center" data-testid="messages-empty-thread">
+              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#f3eefe] mb-4">
+                <MessageSquare className="h-7 w-7 text-[#7c3aed]" />
+              </div>
+              <h3 className="font-serif text-xl text-[#1a1035] mb-1">Select a conversation</h3>
+              <p className="text-sm text-muted-foreground max-w-sm">
+                Pick a chat on the left to see messages, or start a new one by messaging a host from any listing.
+              </p>
             </div>
           )}
-          {threads?.map((t) => (
-            <button
-              key={t.id}
-              data-testid={`message-thread-${t.id}`}
-              onClick={() => setActiveThreadId(t.id)}
-              className={`flex w-full items-center gap-3 px-4 py-3 text-left hover:bg-secondary transition-colors ${activeThreadId === t.id ? "bg-secondary" : ""}`}
-            >
-              <Avatar className="h-10 w-10">
-                <AvatarImage src={t.other_user?.avatar_url} alt={t.other_user?.name} />
-                <AvatarFallback>{t.other_user?.name?.[0]}</AvatarFallback>
-              </Avatar>
-              <div className="flex-1 min-w-0">
-                <div className="flex items-center justify-between">
-                  <p className="text-sm font-medium truncate">{t.other_user?.name}</p>
-                  {t.unread_count > 0 && <span className="rounded-full bg-[#ec4899] text-white text-[10px] font-bold px-1.5 py-0.5 min-w-[18px] text-center">{t.unread_count}</span>}
+          {activeThread && (
+            <>
+              <div className="border-b p-4 flex items-center gap-3 bg-white">
+                <Avatar className="h-9 w-9">
+                  <AvatarImage src={activeThread.other_user?.avatar_url} />
+                  <AvatarFallback className="bg-[#f3eefe] text-[#7c3aed]">{activeThread.other_user?.name?.[0]}</AvatarFallback>
+                </Avatar>
+                <div>
+                  <p className="text-sm font-medium">{activeThread.other_user?.name}</p>
+                  {activeThread.listing_title && <p className="text-xs text-[#7c3aed]">Re: {activeThread.listing_title}</p>}
                 </div>
-                {t.listing_title && <p className="text-xs text-[#7c3aed] truncate">{t.listing_title}</p>}
-                <p className="text-xs text-muted-foreground truncate">{t.last_message_text || "No messages yet"}</p>
               </div>
-            </button>
-          ))}
-        </div>
-      </aside>
-
-      <main className="hidden sm:flex flex-1 flex-col">
-        {!activeThread && <div className="flex-1 flex items-center justify-center text-muted-foreground text-sm">Select a conversation</div>}
-        {activeThread && (
-          <>
-            <div className="border-b p-4 flex items-center gap-3">
-              <Avatar className="h-9 w-9"><AvatarImage src={activeThread.other_user?.avatar_url} /><AvatarFallback>{activeThread.other_user?.name?.[0]}</AvatarFallback></Avatar>
-              <div>
-                <p className="text-sm font-medium">{activeThread.other_user?.name}</p>
-                {activeThread.listing_title && <p className="text-xs text-muted-foreground">Re: {activeThread.listing_title}</p>}
+              <div ref={scrollRef} className="flex-1 overflow-y-auto p-5 space-y-3 bg-[#faf8ff]/40" data-testid="message-thread-view">
+                {messages.map((m) => {
+                  const mine = m.sender_id === user?.id;
+                  return (
+                    <div key={m.id} className={`flex ${mine ? "justify-end" : "justify-start"}`}>
+                      <div className={mine
+                        ? "max-w-[70%] rounded-2xl rounded-tr-md bg-gradient-to-r from-[#7c3aed] to-[#a855f7] px-3.5 py-2 text-sm text-white shadow-sm"
+                        : "max-w-[70%] rounded-2xl rounded-tl-md bg-white px-3.5 py-2 text-sm text-[#1a1035] ring-1 ring-[#eee9fb]"
+                      }>
+                        {m.text}
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
-            </div>
-            <div ref={scrollRef} className="flex-1 overflow-y-auto p-4 space-y-3" data-testid="message-thread-view">
-              {messages.map((m) => (
-                <div key={m.id} className={`flex ${m.sender_id === user?.id ? "justify-end" : "justify-start"}`}>
-                  <div className={m.sender_id === user?.id ? "max-w-[70%] rounded-2xl rounded-tr-md bg-[#7c3aed] px-3 py-2 text-sm text-white" : "max-w-[70%] rounded-2xl rounded-tl-md bg-secondary px-3 py-2 text-sm"}>
-                    {m.text}
-                  </div>
-                </div>
-              ))}
-            </div>
-            <div className="border-t p-3 flex items-center gap-2">
-              <Textarea
-                data-testid="message-input"
-                value={input}
-                onChange={(e) => setInput(e.target.value)}
-                onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } }}
-                placeholder="Type a message... (Enter to send)"
-                rows={1}
-                className="min-h-[40px] resize-none flex-1"
-              />
-              <Button data-testid="message-send-button" size="icon" onClick={send} disabled={sending || !input.trim()} className="bg-[#7c3aed] hover:bg-[#6d28d9] shrink-0">
-                <Send className="h-4 w-4" />
-              </Button>
-            </div>
-          </>
-        )}
-      </main>
+              <div className="border-t p-3 flex items-end gap-2 bg-white">
+                <Textarea
+                  data-testid="message-input"
+                  value={input}
+                  onChange={(e) => setInput(e.target.value)}
+                  onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } }}
+                  placeholder="Type a message... (Enter to send)"
+                  rows={1}
+                  className="min-h-[40px] resize-none flex-1 bg-[#faf8ff] border-[#eee9fb]"
+                />
+                <Button data-testid="message-send-button" size="icon" onClick={send} disabled={sending || !input.trim()} className="bg-[#7c3aed] hover:bg-[#6d28d9] shrink-0">
+                  <Send className="h-4 w-4" />
+                </Button>
+              </div>
+            </>
+          )}
+        </main>
+      </div>
     </div>
   );
 }

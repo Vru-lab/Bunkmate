@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   Search, Home as HomeIcon, Users, Car, MapPinned, ShoppingBag, ArrowRight, FileText,
-  Gift, MapPin, TrendingUp, Flame, CheckCircle2,
+  Gift, MapPin, TrendingUp, Flame, CheckCircle2, ShieldCheck, BadgeCheck, Sparkles, MessagesSquare, Building2,
 } from "lucide-react";
 import api from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
@@ -37,8 +37,62 @@ const AVATAR_PINS = [
   "https://images.unsplash.com/photo-1778110827669-4f16d6d91e8f?crop=entropy&cs=srgb&fm=jpg&ixlib=rb-4.1.0&q=80&w=100&h=100",
 ];
 
-const HERO_PHOTO = "https://images.unsplash.com/photo-1611694440948-53527235dcd2?crop=entropy&cs=srgb&fm=jpg&ixlib=rb-4.1.0&q=85";
+const HERO_PHOTO = "https://customer-assets.emergentagent.com/job_9fc86538-ee74-4e04-8a19-110366018e2e/artifacts/l04fhiw4_image.png";
 const REFERRAL_PHOTO = "https://images.unsplash.com/photo-1644945581764-66b9e8ed4893?crop=entropy&cs=srgb&fm=jpg&ixlib=rb-4.1.0&q=85";
+
+const INFO_CARDS = [
+  {
+    icon: Users,
+    title: "Who uses it",
+    body: "Verified university students finding housing, roommates, sublets, or furniture near campus, with a 3-tier trust system: Student verified, ID verified, or Unverified.",
+    tint: "bg-[#f3eefe]",
+    iconBg: "bg-[#7c3aed]",
+  },
+  {
+    icon: Sparkles,
+    title: "How it works",
+    body: "Sign up and choose your badge: instant .edu verification for Student verified, or government ID for the highest-trust ID verified badge. Then browse or post listings, request tours, message in real time, and use the AI parser to auto-generate listings from rough text.",
+    tint: "bg-[#eee9fb]",
+    iconBg: "bg-[#a855f7]",
+  },
+  {
+    icon: MessagesSquare,
+    title: "The problem before Bunkmate",
+    body: "Scattered, unverified WhatsApp groups — no way to confirm who's real, no search, messages get lost.",
+    tint: "bg-[#f5f0ff]",
+    iconBg: "bg-[#6d28d9]",
+  },
+  {
+    icon: ShieldCheck,
+    title: "What changes with Bunkmate",
+    body: "Every user and listing verified, everything searchable in one place, tours/messaging in-app, AI-generated listings instantly.",
+    tint: "bg-[#f3eefe]",
+    iconBg: "bg-[#7c3aed]",
+  },
+];
+
+const WHY_DIFFERENT_CARDS = [
+  {
+    icon: ShieldCheck,
+    title: "Verification is structural, not optional",
+    body: "Every user is confirmed via .edu email or government ID before they can browse or list.",
+  },
+  {
+    icon: MessagesSquare,
+    title: "Replaces the WhatsApp group, not the whole housing market",
+    body: "Bunkmate organizes what already happens informally in scattered, unsearchable student chat groups.",
+  },
+  {
+    icon: Users,
+    title: "Roommate matching is core, not missing",
+    body: "Compatibility scoring on sleep schedule, cleanliness, budget, and community background.",
+  },
+  {
+    icon: Building2,
+    title: "Built for a recurring community, not one-time transactions",
+    body: "Students stay connected: subletting to each other, referring friends, matching again next year.",
+  },
+];
 
 export default function Home() {
   const { user } = useAuth();
@@ -74,52 +128,25 @@ export default function Home() {
 
   return (
     <div className="pb-16" data-testid="home-page">
-      {/* HERO — photo blends into white background */}
+      {/* HERO */}
       <section className="px-4 sm:px-6 lg:px-10 pt-6 pb-2">
         <div className="relative overflow-hidden rounded-[28px] bg-white min-h-[300px] lg:min-h-[440px] flex items-center">
-          {/* Blended hero photo — desktop only */}
           <div className="hidden lg:block absolute inset-y-0 right-0 w-[62%]">
             <img
               src={HERO_PHOTO}
-              alt="City skyline at sunset"
+              alt="City skyline with student pins"
               className="h-full w-full object-cover"
               style={{
                 maskImage: "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.55) 20%, black 42%)",
                 WebkitMaskImage: "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.55) 20%, black 42%)",
               }}
             />
-
-            <div className="absolute top-10 left-[8%] flex items-center gap-2 rounded-xl bg-white/95 backdrop-blur px-3 py-2 shadow-lg">
-              <MapPin className="h-4 w-4 text-[#7c3aed]" />
-              <div className="leading-tight">
-                <p className="text-xs font-semibold text-[#1a1035]">Boston, MA</p>
-                <p className="text-[10px] text-muted-foreground">2.1 miles away</p>
-              </div>
-            </div>
-
-            <div className="absolute top-16 right-[22%] h-11 w-11 rounded-full ring-2 ring-white overflow-hidden shadow-lg">
-              <img src={AVATAR_PINS[0]} alt="" className="h-full w-full object-cover" />
-            </div>
-            <div className="absolute top-1/2 left-[20%] -translate-y-1/2 h-11 w-11 rounded-full ring-2 ring-white overflow-hidden shadow-lg">
-              <img src={AVATAR_PINS[1]} alt="" className="h-full w-full object-cover" />
-            </div>
-            <div className="absolute bottom-20 left-[38%] h-11 w-11 rounded-full ring-2 ring-white overflow-hidden shadow-lg">
-              <img src={AVATAR_PINS[2]} alt="" className="h-full w-full object-cover" />
-            </div>
-
-            <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-              <div className="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-[#7c3aed] to-[#a855f7] shadow-lg ring-4 ring-white/50">
-                <HomeIcon className="h-6 w-6 text-white" />
-              </div>
-            </div>
-
-            <div className="absolute bottom-10 right-8 rounded-xl bg-white/95 backdrop-blur px-3.5 py-2.5 shadow-lg">
+            <div className="absolute bottom-8 right-8 rounded-xl bg-white/95 backdrop-blur px-3.5 py-2.5 shadow-lg">
               <p className="text-[10px] text-muted-foreground mb-0.5">AI Match Score</p>
               <p className="flex items-center gap-1.5 font-serif text-xl text-[#1a1035]">96% <TrendingUp className="h-4 w-4 text-[#22c55e]" /></p>
             </div>
           </div>
 
-          {/* Text content */}
           <div className="relative z-10 w-full lg:max-w-[46%] px-6 sm:px-8 lg:pl-10 py-8 lg:py-0">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#f3eefe] px-3 py-1 text-xs font-semibold tracking-wide text-[#7c3aed] mb-5">
               <span className="h-1.5 w-1.5 rounded-full bg-[#22c55e]" /> AI-POWERED RELOCATION
@@ -154,7 +181,7 @@ export default function Home() {
                     else if (tab.key !== "housing") navigate("/browse");
                   }}
                   className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors ${
-                    activeTab === tab.key ? "bg-[#1a1035] text-white" : "bg-secondary text-[#4b4560] hover:bg-[#eee9fb]"
+                    activeTab === tab.key ? "bg-[#7c3aed] text-white" : "bg-[#f3eefe] text-[#4b4560] hover:bg-[#eee9fb]"
                   }`}
                 >
                   <tab.icon className="h-3.5 w-3.5" /> {tab.label}
@@ -163,19 +190,59 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Mobile-only compact hero photo */}
+          {/* Mobile hero photo */}
           <div className="lg:hidden absolute bottom-3 right-3 h-16 w-16 rounded-2xl overflow-hidden shadow-lg ring-2 ring-white opacity-70">
             <img src={HERO_PHOTO} alt="" className="h-full w-full object-cover" />
           </div>
         </div>
       </section>
 
-      {/* TRENDING LISTINGS + AI ASSISTANT (side by side, scoped to this section) */}
+      {/* 4-CARD INFO SECTION */}
+      <section className="px-4 sm:px-6 lg:px-10 py-10" data-testid="home-info-cards-section">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {INFO_CARDS.map((c) => (
+            <div key={c.title} className={`rounded-2xl ${c.tint} p-6 flex flex-col`} data-testid={`home-info-card-${c.title.toLowerCase().replace(/\s+/g, "-")}`}>
+              <div className={`flex h-11 w-11 items-center justify-center rounded-xl ${c.iconBg} mb-4 shadow-md shadow-[#7c3aed]/20`}>
+                <c.icon className="h-5 w-5 text-white" />
+              </div>
+              <h3 className="font-serif text-lg mb-2 text-[#1a1035]">{c.title}</h3>
+              <p className="text-sm text-[#4b4560] leading-relaxed">{c.body}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* WHY BUNKMATE IS DIFFERENT */}
+      <section className="px-4 sm:px-6 lg:px-10 py-10" data-testid="home-why-different-section">
+        <div className="text-center mb-8 max-w-2xl mx-auto">
+          <h2 className="font-serif text-3xl sm:text-4xl text-[#1a1035] mb-2">
+            Not another Zillow. Not another Airbnb.
+          </h2>
+          <p className="text-muted-foreground">Built specifically for verified students, not strangers.</p>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {WHY_DIFFERENT_CARDS.map((c) => (
+            <div
+              key={c.title}
+              data-testid={`home-why-different-card-${c.title.split(" ")[0].toLowerCase()}`}
+              className="rounded-2xl bg-white border border-[#eee9fb] p-6 shadow-[var(--shadow-soft)] hover:shadow-[var(--shadow-card)] transition-shadow flex flex-col"
+            >
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#f3eefe] mb-4">
+                <c.icon className="h-5 w-5 text-[#7c3aed]" />
+              </div>
+              <h3 className="font-serif text-lg mb-2 text-[#1a1035] leading-snug">{c.title}</h3>
+              <p className="text-sm text-[#4b4560] leading-relaxed">{c.body}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* TOP PICKS FOR YOU + AI ASSISTANT */}
       <section className="px-4 sm:px-6 lg:px-10 py-8">
         <div className="grid grid-cols-1 xl:grid-cols-[1fr_360px] gap-6 items-start">
           <div className="min-w-0">
             <div className="flex items-center justify-between mb-4">
-              <h2 className="font-serif text-2xl flex items-center gap-2"><Flame className="h-5 w-5 text-[#f59e0b]" /> Trending Near You</h2>
+              <h2 className="font-serif text-2xl flex items-center gap-2"><Flame className="h-5 w-5 text-[#f59e0b]" /> Top picks for you</h2>
               <button onClick={() => navigate("/browse")} className="text-sm font-medium text-[#7c3aed] hover:underline inline-flex items-center gap-1" data-testid="home-see-all-listings">
                 See all <ArrowRight className="h-3.5 w-3.5" />
               </button>
@@ -185,8 +252,19 @@ export default function Home() {
               {listings?.slice(0, 4).map((l) => (
                 <ListingCard key={l.id} listing={l} isSaved={saved.has(l.id)} onToggleSave={toggleSave} showMatchScore />
               ))}
-              {listings?.length === 0 && <p className="text-muted-foreground text-sm">No listings yet. Be the first to post one!</p>}
             </div>
+            {listings?.length === 0 && (
+              <div className="rounded-2xl border-2 border-dashed border-[#eee9fb] bg-[#faf8ff] p-10 text-center" data-testid="home-empty-state">
+                <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#f3eefe] mx-auto mb-4">
+                  <Building2 className="h-6 w-6 text-[#7c3aed]" />
+                </div>
+                <h3 className="font-serif text-xl text-[#1a1035] mb-1">No listings yet</h3>
+                <p className="text-sm text-muted-foreground mb-4">Be the first to post — help your campus community find their next home.</p>
+                <Button onClick={() => navigate("/post-listing")} className="bg-[#7c3aed] hover:bg-[#6d28d9]" data-testid="home-empty-post-cta">
+                  Post a listing
+                </Button>
+              </div>
+            )}
           </div>
 
           <div className="hidden xl:block h-[560px]">
@@ -195,7 +273,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* FEATURE ROW — roommate match / top universities / lease analyzer / refer & earn */}
+      {/* FEATURE ROW */}
       <section className="px-4 sm:px-6 lg:px-10 py-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
           <div className="rounded-2xl border bg-white p-5 shadow-[var(--shadow-soft)] flex flex-col">
@@ -203,7 +281,7 @@ export default function Home() {
             <p className="text-sm text-muted-foreground mb-4">Our AI matches you with students who vibe with your lifestyle.</p>
             <div className="flex flex-wrap gap-2 mb-4">
               {["Clean", "Night Owl", "Non-smoker", "Dog lover"].map((t) => (
-                <span key={t} className="rounded-full bg-[var(--warning-amber-soft)] text-[#92400e] px-2.5 py-1 text-xs font-medium ring-1 ring-[rgba(245,158,11,0.25)]">{t}</span>
+                <span key={t} className="rounded-full bg-[#f3eefe] text-[#7c3aed] px-2.5 py-1 text-xs font-medium ring-1 ring-[rgba(124,58,237,0.15)]">{t}</span>
               ))}
             </div>
             <div className="flex items-center mb-4">
@@ -254,7 +332,7 @@ export default function Home() {
               <CheckCircle2 className="h-4 w-4 text-[#22c55e]" />
             </div>
             <div className="flex-1" />
-            <Button data-testid="home-analyze-lease-button" onClick={() => navigate("/lease-analyzer")} className="w-full bg-[#1a1035] hover:bg-[#241148]">
+            <Button data-testid="home-analyze-lease-button" onClick={() => navigate("/lease-analyzer")} className="w-full bg-[#7c3aed] hover:bg-[#6d28d9]">
               Analyze Lease <ArrowRight className="h-4 w-4 ml-1.5" />
             </Button>
             <p className="text-center text-[10px] text-muted-foreground mt-2">Powered by AI</p>
@@ -264,7 +342,7 @@ export default function Home() {
             <img src={REFERRAL_PHOTO} className="absolute inset-0 h-full w-full object-cover" alt="Friends celebrating" />
             <div className="absolute inset-0 bg-gradient-to-t from-[#1a1035] via-[#1a1035]/75 to-[#7c3aed]/25" />
             <div className="relative z-10 p-5">
-              <Gift className="h-6 w-6 mb-2 text-[#ec4899]" />
+              <Gift className="h-6 w-6 mb-2 text-[#f3eefe]" />
               <h4 className="font-serif text-lg mb-1">Refer & earn rewards</h4>
               <p className="text-xs text-white/85 mb-3">Invite your friends and earn when they find a place!</p>
               <Button data-testid="home-invite-friends-button" onClick={() => navigate("/wallet")} className="bg-white text-[#7c3aed] hover:bg-white/90 w-full">Invite Friends</Button>

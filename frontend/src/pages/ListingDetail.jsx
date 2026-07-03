@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import {
-  MapPin, Bed, Bath, CalendarDays, ShieldCheck, CheckCircle2, XCircle, Star, Heart, Loader2,
+  MapPin, Bed, Bath, CalendarDays, ShieldCheck, CheckCircle2, XCircle, Star, Heart, Loader2, ArrowLeft, Share2,
 } from "lucide-react";
 import api from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
@@ -123,40 +123,67 @@ export default function ListingDetail() {
 
   return (
     <div className="px-4 sm:px-6 lg:px-10 py-6 pb-16">
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 rounded-2xl overflow-hidden mb-6 h-[380px]">
-        <div className="col-span-2 lg:col-span-2 lg:row-span-2 h-full">
-          <img src={photos[0]} alt={listing.title} className="h-full w-full object-cover" />
+      <button
+        onClick={() => navigate("/browse")}
+        data-testid="listing-detail-back-link"
+        className="inline-flex items-center gap-1.5 text-sm text-[#7c3aed] hover:underline mb-4"
+      >
+        <ArrowLeft className="h-4 w-4" /> Back to Browse
+      </button>
+
+      {/* Photo grid: 1 large left, 3 stacked right */}
+      <div className="grid grid-cols-1 lg:grid-cols-[1.6fr_1fr] gap-2 rounded-2xl overflow-hidden mb-6 h-[380px] lg:h-[420px]">
+        <div className="h-full">
+          <img src={photos[0]} alt={listing.title} className="h-full w-full object-cover rounded-2xl lg:rounded-l-2xl lg:rounded-r-none" />
         </div>
-        {photos.slice(1, 3).map((p, i) => (
-          <div key={i} className="hidden lg:block h-full"><img src={p} alt="" className="h-full w-full object-cover" /></div>
-        ))}
-        {photos.length < 3 && <div className="hidden lg:block h-full bg-secondary" />}
+        <div className="hidden lg:grid grid-rows-3 gap-2 h-full">
+          {[0, 1, 2].map((i) => (
+            <div key={i} className="h-full overflow-hidden rounded-r-2xl">
+              {photos[i + 1] ? (
+                <img src={photos[i + 1]} alt="" className="h-full w-full object-cover" />
+              ) : (
+                <div className="h-full w-full bg-secondary" />
+              )}
+            </div>
+          ))}
+        </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-[1fr_360px] gap-8">
         <div className="min-w-0">
           <div className="flex items-start justify-between gap-3 mb-2">
             <div>
-              <div className="flex items-center gap-2 mb-1">
-                <Badge variant="secondary">{TYPE_LABELS[listing.listing_type]}</Badge>
-                {listing.is_urgent && <Badge className="bg-[#ec4899]">URGENT</Badge>}
+              <div className="flex items-center gap-2 mb-2">
+                <Badge variant="secondary" className="bg-[#f3eefe] text-[#7c3aed] hover:bg-[#f3eefe]">{TYPE_LABELS[listing.listing_type]}</Badge>
+                {typeof listing.ai_match_score === "number" && (
+                  <Badge className="bg-[#7c3aed] hover:bg-[#7c3aed] text-white">{listing.ai_match_score}% match</Badge>
+                )}
+                {listing.is_urgent && <Badge className="bg-[#f59e0b] hover:bg-[#f59e0b]">URGENT</Badge>}
               </div>
-              <h1 className="font-serif text-3xl">{listing.title}</h1>
+              <h1 className="font-serif text-3xl text-[#1a1035]">{listing.title}</h1>
               <p className="text-muted-foreground flex items-center gap-1 mt-1"><MapPin className="h-4 w-4" />{listing.address}, {listing.city}, {listing.state} {listing.zip}</p>
+              <div className="mt-3 flex items-center gap-4 text-sm text-muted-foreground">
+                <span className="inline-flex items-center gap-1"><Bed className="h-4 w-4 text-[#7c3aed]" /> {listing.bedrooms} Bed{listing.bedrooms !== 1 ? "s" : ""}</span>
+                <span className="inline-flex items-center gap-1"><Bath className="h-4 w-4 text-[#7c3aed]" /> {listing.bathrooms} Bath{listing.bathrooms !== 1 ? "s" : ""}</span>
+                <span className="inline-flex items-center gap-1"><ShieldCheck className="h-4 w-4 text-[#22c55e]" /> Verified</span>
+              </div>
             </div>
-            <button data-testid="listing-detail-save-button" onClick={toggleSave} className="rounded-full border p-2.5 hover:bg-secondary transition-colors shrink-0">
-              <Heart className={`h-5 w-5 ${isSaved ? "fill-[#ec4899] text-[#ec4899]" : ""}`} />
-            </button>
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                data-testid="listing-detail-share-button"
+                onClick={() => { navigator.clipboard?.writeText(window.location.href); toast.success("Link copied"); }}
+                className="rounded-full border p-2.5 hover:bg-secondary transition-colors"
+                aria-label="Share"
+              >
+                <Share2 className="h-5 w-5 text-muted-foreground" />
+              </button>
+              <button data-testid="listing-detail-save-button" onClick={toggleSave} className="rounded-full border p-2.5 hover:bg-secondary transition-colors" aria-label="Save">
+                <Heart className={`h-5 w-5 ${isSaved ? "fill-[#7c3aed] text-[#7c3aed]" : ""}`} />
+              </button>
+            </div>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 my-6 p-4 rounded-2xl border bg-white">
-            <div className="text-center"><Bed className="h-4 w-4 mx-auto mb-1 text-[#7c3aed]" /><p className="text-sm font-medium">{listing.bedrooms}</p><p className="text-xs text-muted-foreground">Bedrooms</p></div>
-            <div className="text-center"><Bath className="h-4 w-4 mx-auto mb-1 text-[#7c3aed]" /><p className="text-sm font-medium">{listing.bathrooms}</p><p className="text-xs text-muted-foreground">Bathrooms</p></div>
-            <div className="text-center"><CalendarDays className="h-4 w-4 mx-auto mb-1 text-[#7c3aed]" /><p className="text-sm font-medium">{listing.available_from}</p><p className="text-xs text-muted-foreground">Available</p></div>
-            <div className="text-center"><CalendarDays className="h-4 w-4 mx-auto mb-1 text-[#7c3aed]" /><p className="text-sm font-medium">{listing.available_to || "-"}</p><p className="text-xs text-muted-foreground">Lease ends</p></div>
-          </div>
-
-          <section className="mb-6">
+          <section className="mb-6 mt-6">
             <h2 className="font-serif text-xl mb-2">About this place</h2>
             <p className="text-sm text-muted-foreground leading-relaxed">{listing.description}</p>
           </section>
@@ -248,7 +275,7 @@ export default function ListingDetail() {
               <>
                 <Dialog open={tourDialogOpen} onOpenChange={setTourDialogOpen}>
                   <DialogTrigger asChild>
-                    <Button data-testid="listing-detail-tour-request-button" className="w-full bg-[#7c3aed] hover:bg-[#6d28d9] mb-3">Request a tour</Button>
+                    <Button data-testid="listing-detail-tour-request-button" className="w-full bg-gradient-to-r from-[#7c3aed] to-[#a855f7] hover:opacity-90 mb-3 shadow-lg shadow-[#7c3aed]/20">Schedule a Tour</Button>
                   </DialogTrigger>
                   <DialogContent>
                     <DialogHeader><DialogTitle>Request a tour</DialogTitle></DialogHeader>
@@ -271,8 +298,11 @@ export default function ListingDetail() {
                 </Dialog>
 
                 <div className="space-y-2">
-                  <Textarea data-testid="listing-message-host-input" value={messageText} onChange={(e) => setMessageText(e.target.value)} placeholder={`Message ${listing.owner_name}...`} rows={3} />
-                  <Button data-testid="listing-message-host-send" onClick={sendMessage} disabled={sendingMessage || !messageText.trim()} variant="outline" className="w-full">
+                  <Button data-testid="listing-message-host-open" onClick={() => document.getElementById("listing-msg-host-input")?.focus()} variant="outline" className="w-full border-[#7c3aed] text-[#7c3aed] hover:bg-[#f3eefe]">
+                    Message Host
+                  </Button>
+                  <Textarea id="listing-msg-host-input" data-testid="listing-message-host-input" value={messageText} onChange={(e) => setMessageText(e.target.value)} placeholder={`Message ${listing.owner_name}...`} rows={3} />
+                  <Button data-testid="listing-message-host-send" onClick={sendMessage} disabled={sendingMessage || !messageText.trim()} className="w-full bg-[#7c3aed] hover:bg-[#6d28d9]">
                     {sendingMessage ? <Loader2 className="h-4 w-4 animate-spin" /> : "Send message"}
                   </Button>
                 </div>

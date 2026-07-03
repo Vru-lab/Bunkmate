@@ -84,7 +84,7 @@ export default function RoommateMatch() {
     setConnecting(profile.user_id);
     try {
       const threadRes = await api.post("/messages/threads", { recipient_id: profile.user_id });
-      await api.post(`/messages/threads/${threadRes.data.id}`, { text: `Hi ${profile.name}! Roamly matched us as ${profile.name ? "" : ""}potential roommates. Would love to connect!` });
+      await api.post(`/messages/threads/${threadRes.data.id}`, { text: `Hi ${profile.name}! Bunkmate matched us as ${profile.name ? "" : ""}potential roommates. Would love to connect!` });
       toast.success(`Connected with ${profile.name}!`);
       navigate("/messages");
     } catch (e) {

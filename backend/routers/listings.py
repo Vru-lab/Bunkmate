@@ -24,12 +24,14 @@ class ListingBody(BaseModel):
     zip: Optional[str] = None
     bedrooms: float = 0
     bathrooms: float = 1
+    apartment_size: Optional[str] = None
     available_from: str
     available_to: Optional[str] = None
     kitchen_type: str = "both"
     gender_preference: str = "any"
     community_tags: List[str] = []
     amenities: List[str] = []
+    rooms: List[dict] = []
     photos: List[str] = []
     description: str = ""
     nearest_university: Optional[str] = None

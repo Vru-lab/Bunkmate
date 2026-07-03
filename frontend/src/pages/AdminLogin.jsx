@@ -54,7 +54,7 @@ export default function AdminLogin() {
       <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-[var(--shadow-float)]">
         <div className="flex items-center gap-2 mb-6">
           <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#ef4444]"><ShieldAlert className="h-4 w-4 text-white" /></div>
-          <span className="font-serif text-2xl font-semibold">Roamly Admin</span>
+          <span className="font-serif text-2xl font-semibold">Bunkmate Admin</span>
         </div>
         <form onSubmit={submit} className="space-y-4">
           <div className="space-y-1.5">

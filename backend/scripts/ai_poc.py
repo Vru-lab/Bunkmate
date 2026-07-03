@@ -67,7 +67,7 @@ async def call_claude_json(system_message: str, user_text: str, session_id: str,
 async def test_trust_score():
     print("\n[1/5] Testing Trust/Fraud Score generation...")
     system = (
-        "You are Roamly's AI Trust & Safety engine for a student housing marketplace. "
+        "You are Bunkmate's AI Trust & Safety engine for a student housing marketplace. "
         "You analyze rental listings and output a trust score (0-100, higher = safer/more trustworthy) "
         "with clear reasons. Respond ONLY with strict JSON, no markdown fences, no prose."
     )
@@ -97,7 +97,7 @@ async def test_trust_score():
 async def test_lease_analysis():
     print("\n[2/5] Testing Lease Document Analysis...")
     system = (
-        "You are Roamly's AI Lease Analyzer. You review residential lease text and identify red-flag clauses, "
+        "You are Bunkmate's AI Lease Analyzer. You review residential lease text and identify red-flag clauses, "
         "explain complex clauses in plain English, and compare rent to typical market rates. "
         "Respond ONLY with strict JSON, no markdown fences, no prose."
     )
@@ -129,7 +129,7 @@ async def test_lease_analysis():
 async def test_roommate_compatibility():
     print("\n[3/5] Testing Roommate Compatibility Scoring...")
     system = (
-        "You are Roamly's AI Roommate Matching engine. You compare two student profiles and produce a "
+        "You are Bunkmate's AI Roommate Matching engine. You compare two student profiles and produce a "
         "compatibility score (0-100) plus a breakdown across 5 dimensions for a radar chart: "
         "Liveliness, Cleanliness, Work Schedule, Sleep Schedule, Shared Interests (each 0-100). "
         "Respond ONLY with strict JSON, no markdown fences, no prose."
@@ -163,7 +163,7 @@ async def test_roommate_compatibility():
 async def test_listing_parser():
     print("\n[4/5] Testing Listing Parser (WhatsApp text -> structured fields)...")
     system = (
-        "You are Roamly's AI Listing Parser. You convert informal WhatsApp-style listing descriptions into "
+        "You are Bunkmate's AI Listing Parser. You convert informal WhatsApp-style listing descriptions into "
         "structured listing form data. Respond ONLY with strict JSON, no markdown fences, no prose. "
         "If a field is not mentioned, use null or a reasonable empty default."
     )
@@ -195,7 +195,7 @@ async def test_listing_parser():
 async def test_assistant_chat():
     print("\n[5/5] Testing AI Assistant multi-turn chat...")
     system = (
-        "You are Roamly's AI Assistant, a friendly, concise expert on student housing, roommates, "
+        "You are Bunkmate's AI Assistant, a friendly, concise expert on student housing, roommates, "
         "leases, and moving. Keep answers short (2-4 sentences) and actionable."
     )
     chat = LlmChat(

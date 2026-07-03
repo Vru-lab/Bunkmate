@@ -1,5 +1,5 @@
 """
-Roamly seed data: demo user, admin user, seed hosts, 15 listings across
+Bunkmate seed data: demo user, admin user, seed hosts, 15 listings across
 Boston/Cambridge/Somerville/Allston/Jersey City/NYC, 5 roommate profiles,
 a couple of reports, and activity log entries.
 

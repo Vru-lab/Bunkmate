@@ -93,7 +93,7 @@ export default function AdminDashboard() {
       <header className="bg-[var(--sidebar-bg)] text-white px-6 py-4 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <ShieldAlert className="h-5 w-5" />
-          <span className="font-serif text-xl">Roamly Admin</span>
+          <span className="font-serif text-xl">Bunkmate Admin</span>
         </div>
         <div className="flex items-center gap-3">
           <a href="https://roamly-control.emergent.host" target="_blank" rel="noopener noreferrer" data-testid="admin-external-panel-link" className="text-sm text-white/80 hover:text-white inline-flex items-center gap-1">

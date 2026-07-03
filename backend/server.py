@@ -11,9 +11,9 @@ from seed_data import seed_database
 from routers import auth, listings, roommates, messages, tours, ai, admin, misc
 
 logging.basicConfig(level=logging.INFO)
-logger = logging.getLogger("roamly")
+logger = logging.getLogger("bunkmate")
 
-app = FastAPI(title="Roamly API")
+app = FastAPI(title="Bunkmate API")
 
 app.add_middleware(
     CORSMiddleware,
@@ -28,7 +28,7 @@ api_router = APIRouter(prefix="/api")
 
 @api_router.get("/health")
 async def health():
-    return {"status": "ok", "service": "roamly-api"}
+    return {"status": "ok", "service": "bunkmate-api"}
 
 
 app.include_router(api_router)

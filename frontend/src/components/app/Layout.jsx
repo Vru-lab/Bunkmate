@@ -19,7 +19,8 @@ const SAMPLE_NOTIFICATIONS = [
 
 export const Layout = () => {
   const { user, logout } = useAuth();
-  const [open, setOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
   const [unread, setUnread] = useState(0);
   const [notifOpen, setNotifOpen] = useState(false);
   const [notifs, setNotifs] = useState(SAMPLE_NOTIFICATIONS);
@@ -38,24 +39,40 @@ export const Layout = () => {
     return () => { mounted = false; clearInterval(interval); };
   }, []);
 
+  const sidebarWidth = collapsed ? "w-[76px]" : "w-[272px]";
+
   return (
     <div className="flex h-screen w-full bg-background overflow-hidden">
-      <aside className="hidden lg:block w-[272px] shrink-0 border-r border-black/5 h-screen sticky top-0 overflow-y-auto">
-        <Sidebar />
+      <aside className={`hidden lg:block ${sidebarWidth} shrink-0 border-r border-black/5 h-screen sticky top-0 overflow-y-auto transition-[width] duration-200`}>
+        <Sidebar collapsed={collapsed} onToggle={() => setCollapsed((c) => !c)} />
       </aside>
 
-      <Sheet open={open} onOpenChange={setOpen}>
+      <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
         <SheetContent side="left" className="p-0 w-[272px] border-0">
-          <Sidebar onNavigate={() => setOpen(false)} />
+          <Sidebar onNavigate={() => setMobileOpen(false)} />
         </SheetContent>
       </Sheet>
 
       <div className="flex-1 flex flex-col min-w-0">
         <header className="sticky top-0 z-20 flex items-center justify-between gap-3 border-b bg-background/90 backdrop-blur px-4 sm:px-6 py-3">
-          <button onClick={() => setOpen(true)} className="lg:hidden rounded-lg p-2 hover:bg-secondary" data-testid="mobile-menu-trigger" aria-label="Open menu">
-            <Menu className="h-5 w-5" />
-          </button>
-          <div className="hidden lg:block" />
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => setMobileOpen(true)}
+              className="lg:hidden rounded-lg p-2 hover:bg-secondary"
+              data-testid="mobile-menu-trigger"
+              aria-label="Open menu"
+            >
+              <Menu className="h-5 w-5" />
+            </button>
+            <button
+              onClick={() => setCollapsed((c) => !c)}
+              className="hidden lg:flex rounded-lg p-2 hover:bg-secondary items-center"
+              data-testid="topbar-sidebar-toggle"
+              aria-label="Toggle sidebar"
+            >
+              <Menu className="h-5 w-5" />
+            </button>
+          </div>
           <div className="flex items-center gap-2">
             <button className="relative rounded-full p-2 hover:bg-secondary transition-colors" onClick={() => navigate("/messages")} aria-label="Messages" data-testid="topbar-messages-icon">
               <MessageSquare className="h-5 w-5 text-muted-foreground" />
@@ -122,7 +139,7 @@ export const Layout = () => {
           </div>
         </header>
         <main className="flex-1 overflow-y-auto">
-          <div className="max-w-[1800px] mx-auto w-full">
+          <div className="max-w-[1400px] mx-auto w-full">
             <Outlet />
           </div>
         </main>

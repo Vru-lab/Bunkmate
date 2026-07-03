@@ -19,7 +19,7 @@ async def get_wallet(current_user=Depends(get_current_user)):
     return {
         "balance": current_user.get("wallet_balance", 0),
         "referral_code": current_user.get("referral_code"),
-        "referral_link": f"https://roamly.app/join?ref={current_user.get('referral_code')}",
+        "referral_link": f"https://bunkmate.app/join?ref={current_user.get('referral_code')}",
         "referrals_count": referral_count,
         "reward_per_referral": 25,
         "transactions": [],

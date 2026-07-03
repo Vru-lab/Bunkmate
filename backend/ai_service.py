@@ -1,5 +1,5 @@
 """
-Roamly AI Service - Claude Sonnet 4.5 via Emergent Universal LLM Key.
+Bunkmate AI Service - Claude Sonnet 4.5 via Emergent Universal LLM Key.
 All 5 core AI use-cases proven in backend/scripts/ai_poc.py live here, generalized
 for use by FastAPI routers.
 """
@@ -16,7 +16,7 @@ load_dotenv(Path(__file__).resolve().parent / ".env")
 EMERGENT_LLM_KEY = os.environ.get("EMERGENT_LLM_KEY")
 MODEL = "claude-sonnet-4-5-20250929"
 
-logger = logging.getLogger("roamly.ai")
+logger = logging.getLogger("bunkmate.ai")
 
 
 def extract_json(text: str):
@@ -66,7 +66,7 @@ async def call_claude_text(system_message: str, user_text: str, session_id: str)
 # ---------------------------------------------------------------------------
 async def generate_trust_score(listing: dict) -> dict:
     system = (
-        "You are Roamly's AI Trust & Safety engine for a student housing marketplace. "
+        "You are Bunkmate's AI Trust & Safety engine for a student housing marketplace. "
         "You analyze rental listings and output a trust score (0-100, higher = safer/more trustworthy) "
         "with clear, specific reasons grounded in the listing data. Be realistic - not everything is 95+. "
         "Respond ONLY with strict JSON, no markdown fences, no prose."
@@ -105,7 +105,7 @@ async def generate_trust_score(listing: dict) -> dict:
 # ---------------------------------------------------------------------------
 async def analyze_lease(lease_text: str, session_id: str) -> dict:
     system = (
-        "You are Roamly's AI Lease Analyzer. You review residential lease text and identify red-flag clauses, "
+        "You are Bunkmate's AI Lease Analyzer. You review residential lease text and identify red-flag clauses, "
         "explain complex clauses in plain English, and compare rent to typical market rates for the area mentioned "
         "(or a reasonable US city estimate if no area given). "
         "Respond ONLY with strict JSON, no markdown fences, no prose."
@@ -123,11 +123,11 @@ async def analyze_lease(lease_text: str, session_id: str) -> dict:
 
 async def lease_chat(session_id: str, lease_text: str, message: str, is_first: bool) -> str:
     system = (
-        "You are Roamly's AI Lease Analyzer assistant. Answer questions about the specific lease document "
+        "You are Bunkmate's AI Lease Analyzer assistant. Answer questions about the specific lease document "
         "provided, in plain English. Be concise and cite the relevant clause when possible.\n\n"
         f"LEASE DOCUMENT:\n{lease_text[:12000]}"
     ) if is_first else (
-        "You are Roamly's AI Lease Analyzer assistant, continuing a conversation about a lease document "
+        "You are Bunkmate's AI Lease Analyzer assistant, continuing a conversation about a lease document "
         "the user already uploaded. Be concise."
     )
     return await call_claude_text(system, message, session_id)
@@ -138,7 +138,7 @@ async def lease_chat(session_id: str, lease_text: str, message: str, is_first: b
 # ---------------------------------------------------------------------------
 async def compute_roommate_compatibility(profile_a: dict, profile_b: dict) -> dict:
     system = (
-        "You are Roamly's AI Roommate Matching engine. You compare two student profiles and produce a "
+        "You are Bunkmate's AI Roommate Matching engine. You compare two student profiles and produce a "
         "compatibility score (0-100) plus a breakdown across 5 dimensions for a radar chart: "
         "Liveliness, Cleanliness, Work Schedule, Sleep Schedule, Shared Interests (each 0-100). "
         "Respond ONLY with strict JSON, no markdown fences, no prose."
@@ -169,7 +169,7 @@ async def compute_roommate_compatibility(profile_a: dict, profile_b: dict) -> di
 # ---------------------------------------------------------------------------
 async def parse_listing_text(raw_text: str) -> dict:
     system = (
-        "You are Roamly's AI Listing Parser. You convert informal WhatsApp-style listing descriptions into "
+        "You are Bunkmate's AI Listing Parser. You convert informal WhatsApp-style listing descriptions into "
         "structured listing form data for a student housing marketplace. "
         "Respond ONLY with strict JSON, no markdown fences, no prose. "
         "If a field is not mentioned, use null or a reasonable empty default. Dates should be YYYY-MM-DD; if year "
@@ -192,7 +192,7 @@ async def parse_listing_text(raw_text: str) -> dict:
 # 5. AI Assistant conversational chat
 # ---------------------------------------------------------------------------
 ASSISTANT_SYSTEM = (
-    "You are Roamly's AI Assistant, a friendly, concise expert on student housing, roommates, "
+    "You are Bunkmate's AI Assistant, a friendly, concise expert on student housing, roommates, "
     "leases, pricing, and moving logistics. Keep answers short (2-5 sentences), warm, and actionable. "
     "If asked about a specific listing, use the provided context."
 )
@@ -210,7 +210,7 @@ async def assistant_chat(session_id: str, message: str, listing_context: dict = 
 # ---------------------------------------------------------------------------
 async def generate_fraud_score(listing: dict) -> dict:
     system = (
-        "You are Roamly's AI Scam Shield for platform moderators. Analyze this listing for signs of fraud "
+        "You are Bunkmate's AI Scam Shield for platform moderators. Analyze this listing for signs of fraud "
         "or scam risk (e.g. price too good to be true, vague address, generic stock photos, urgency pressure tactics, "
         "requests for wire transfer). Output a fraud_score (0-100, higher = more likely fraudulent) with reasons. "
         "Respond ONLY with strict JSON, no markdown fences, no prose."
