@@ -225,8 +225,7 @@ export default function PostListing() {
   };
 
   return (
-    <div className="px-4 sm:px-6 lg:px-10 py-6 pb-16">
-      <div className="mx-auto max-w-3xl">
+    <div className="mx-auto max-w-3xl w-full px-4 sm:px-6 lg:px-10 py-8 pb-16">
         <h1 className="font-serif text-3xl mb-1">{editId ? "Edit listing" : "Post a listing"}</h1>
         <p className="text-sm text-muted-foreground mb-6">Fill in the details or let AI do it for you.</p>
 
@@ -477,7 +476,6 @@ export default function PostListing() {
             {submitting ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null} {editId ? "Save Changes" : (<>Publish listing <ArrowRight className="h-4 w-4 ml-1.5" /></>)}
           </Button>
         </form>
-      </div>
     </div>
   );
 }

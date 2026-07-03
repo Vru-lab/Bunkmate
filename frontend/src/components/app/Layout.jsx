@@ -43,8 +43,8 @@ export const Layout = () => {
 
   return (
     <div className="flex h-screen w-full bg-background overflow-hidden">
-      <aside className={`hidden lg:block ${sidebarWidth} shrink-0 border-r border-black/5 h-screen sticky top-0 overflow-hidden transition-[width] duration-200`}>
-        <Sidebar collapsed={false} onToggle={() => setCollapsed((c) => !c)} />
+      <aside className={`hidden lg:block ${sidebarWidth} shrink-0 h-screen sticky top-0 overflow-hidden transition-[width] duration-200`}>
+        <Sidebar onToggle={() => setCollapsed((c) => !c)} />
       </aside>
 
       <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>

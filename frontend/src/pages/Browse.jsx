@@ -110,7 +110,7 @@ export default function Browse() {
   const pricePins = useMemo(() => (listings || []).slice(0, 10), [listings]);
 
   return (
-    <div className="px-4 sm:px-6 lg:px-10 py-6 pb-16">
+    <div className="mx-auto max-w-7xl w-full px-4 sm:px-6 lg:px-10 py-8 pb-16">
       <div className="mb-6">
         <h1 className="font-serif text-3xl mb-1">Browse Listings</h1>
         <p className="text-sm text-muted-foreground">Find your next home from {listings?.length ?? "..."} verified listings.</p>

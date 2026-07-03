@@ -36,7 +36,7 @@ export default function MyListings() {
   };
 
   return (
-    <div className="px-4 sm:px-6 lg:px-10 py-6 pb-16">
+    <div className="mx-auto max-w-6xl w-full px-4 sm:px-6 lg:px-10 py-8 pb-16">
       <div className="flex items-center justify-between mb-1">
         <h1 className="font-serif text-3xl">My Listings</h1>
         <Link to="/post-listing"><Button className="bg-[#7c3aed] hover:bg-[#6d28d9]" data-testid="my-listings-new-button"><Plus className="h-4 w-4 mr-1.5" /> New listing</Button></Link>

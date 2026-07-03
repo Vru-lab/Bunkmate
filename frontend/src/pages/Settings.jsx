@@ -50,17 +50,19 @@ export default function Settings() {
   };
 
   return (
-    <div className="px-4 sm:px-6 lg:px-10 py-6 pb-16 max-w-xl">
-      <h1 className="font-serif text-3xl mb-1">Settings</h1>
-      <p className="text-sm text-muted-foreground mb-6">Manage your profile and account.</p>
+    <div className="mx-auto max-w-2xl w-full px-4 sm:px-6 lg:px-10 py-8 pb-16" data-testid="settings-page">
+      <div className="mb-8">
+        <h1 className="font-serif text-3xl mb-1 text-[#1a1035]">Settings</h1>
+        <p className="text-sm text-muted-foreground">Manage your profile and account.</p>
+      </div>
 
-      <div className="rounded-2xl border bg-white p-5 mb-6 flex items-center gap-4">
-        <Avatar className="h-16 w-16">
+      <div className="rounded-2xl border border-[#eee9fb] bg-gradient-to-br from-[#f5f0ff] via-white to-[#faf8ff] p-6 mb-6 flex items-center gap-4 shadow-[var(--shadow-soft)]">
+        <Avatar className="h-16 w-16 ring-2 ring-white shadow-md">
           <AvatarImage src={user?.avatar_url} alt={user?.name} />
-          <AvatarFallback>{user?.name?.[0]}</AvatarFallback>
+          <AvatarFallback className="bg-[#7c3aed] text-white">{user?.name?.[0]}</AvatarFallback>
         </Avatar>
         <div>
-          <p className="font-serif text-xl">{user?.name}</p>
+          <p className="font-serif text-xl text-[#1a1035]">{user?.name}</p>
           <p className="text-sm text-muted-foreground">{user?.email}</p>
           {user?.verification_status === "verified" && (
             <span className="inline-flex items-center gap-1 mt-1.5 rounded-full bg-[var(--trust-green-soft)] px-2.5 py-1 text-xs font-medium text-[#166534] ring-1 ring-[rgba(34,197,94,0.25)]">
@@ -73,35 +75,35 @@ export default function Settings() {
             </span>
           )}
           {user?.verification_status === "unverified" && (
-            <span className="inline-flex items-center gap-1 mt-1.5 rounded-full bg-secondary px-2.5 py-1 text-xs font-medium text-muted-foreground">Unverified</span>
+            <span className="inline-flex items-center gap-1 mt-1.5 rounded-full bg-[#f3eefe] px-2.5 py-1 text-xs font-medium text-[#7c3aed]">Unverified</span>
           )}
         </div>
       </div>
 
-      <div className="rounded-2xl border bg-white p-5 mb-6 space-y-4">
+      <div className="rounded-2xl border border-[#eee9fb] bg-white p-6 mb-6 space-y-4 shadow-[var(--shadow-soft)]">
         <div className="space-y-1.5">
           <Label>Full name</Label>
-          <Input data-testid="settings-name-input" value={name} onChange={(e) => setName(e.target.value)} />
+          <Input data-testid="settings-name-input" value={name} onChange={(e) => setName(e.target.value)} className="h-11" />
         </div>
         <div className="space-y-1.5">
           <Label>Email</Label>
-          <Input value={user?.email} disabled className="opacity-60" />
+          <Input value={user?.email} disabled className="opacity-60 h-11" />
         </div>
         <div className="space-y-1.5">
           <Label>University</Label>
           <Select value={university} onValueChange={setUniversity}>
-            <SelectTrigger data-testid="settings-university-select"><SelectValue /></SelectTrigger>
+            <SelectTrigger data-testid="settings-university-select" className="h-11"><SelectValue placeholder="Select your university" /></SelectTrigger>
             <SelectContent>{UNIVERSITIES.map((u) => <SelectItem key={u} value={u}>{u}</SelectItem>)}</SelectContent>
           </Select>
         </div>
-        <Button data-testid="settings-save-button" onClick={save} disabled={saving} className="bg-[#7c3aed] hover:bg-[#6d28d9]">Save changes</Button>
+        <Button data-testid="settings-save-button" onClick={save} disabled={saving} className="bg-gradient-to-r from-[#7c3aed] to-[#a855f7] hover:opacity-90 shadow-md shadow-[#7c3aed]/25">Save changes</Button>
       </div>
 
       {user?.verification_status !== "verified" && (
-        <div className="rounded-2xl border bg-white p-5 mb-6">
+        <div className="rounded-2xl border border-[#eee9fb] bg-white p-6 mb-6 shadow-[var(--shadow-soft)]">
           <p className="flex items-center gap-2 font-medium text-sm mb-2"><ShieldCheck className="h-4 w-4 text-[#7c3aed]" /> Get verified</p>
           <p className="text-sm text-muted-foreground mb-3">Submit your ID for admin review to unlock the verified badge and build trust with hosts and roommates.</p>
-          <Button data-testid="settings-request-verification-button" onClick={requestVerification} disabled={requesting || user?.verification_status === "pending"} variant="outline">
+          <Button data-testid="settings-request-verification-button" onClick={requestVerification} disabled={requesting || user?.verification_status === "pending"} variant="outline" className="border-[#7c3aed] text-[#7c3aed] hover:bg-[#f3eefe]">
             {user?.verification_status === "pending" ? "Verification pending" : "Request verification"}
           </Button>
         </div>

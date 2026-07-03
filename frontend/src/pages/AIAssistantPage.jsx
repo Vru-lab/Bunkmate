@@ -2,10 +2,12 @@ import { AIAssistantPanel } from "@/components/app/AIAssistantPanel";
 
 export default function AIAssistantPage() {
   return (
-    <div className="px-4 sm:px-6 lg:px-10 py-6 pb-16 h-[calc(100vh-56px)] flex flex-col">
-      <h1 className="font-serif text-3xl mb-1">AI Assistant</h1>
-      <p className="text-sm text-muted-foreground mb-6">Ask anything about housing, leases, pricing, or roommates.</p>
-      <div className="flex-1 max-w-2xl w-full">
+    <div className="mx-auto max-w-3xl w-full px-4 sm:px-6 lg:px-10 py-8 pb-16 h-[calc(100vh-64px)] flex flex-col">
+      <div className="mb-6">
+        <h1 className="font-serif text-3xl mb-1 text-[#1a1035]">AI Assistant</h1>
+        <p className="text-sm text-muted-foreground">Ask anything about housing, leases, pricing, or roommates.</p>
+      </div>
+      <div className="flex-1 min-h-0 w-full">
         <AIAssistantPanel loadHistory />
       </div>
     </div>

@@ -122,7 +122,7 @@ export default function ListingDetail() {
   const isOwner = user?.id === listing.owner_id;
 
   return (
-    <div className="px-4 sm:px-6 lg:px-10 py-6 pb-16">
+    <div className="mx-auto max-w-7xl w-full px-4 sm:px-6 lg:px-10 py-8 pb-16">
       <button
         onClick={() => navigate("/browse")}
         data-testid="listing-detail-back-link"

@@ -32,7 +32,7 @@ export default function Saved() {
   };
 
   return (
-    <div className="px-4 sm:px-6 lg:px-10 py-6 pb-16">
+    <div className="mx-auto max-w-6xl w-full px-4 sm:px-6 lg:px-10 py-8 pb-16">
       <h1 className="font-serif text-3xl mb-1">Saved Listings</h1>
       <p className="text-sm text-muted-foreground mb-6">Places you've bookmarked for later.</p>
 

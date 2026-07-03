@@ -127,7 +127,7 @@ export default function Home() {
   };
 
   return (
-    <div className="pb-16" data-testid="home-page">
+    <div className="mx-auto max-w-7xl w-full pb-16" data-testid="home-page">
       {/* HERO */}
       <section className="px-4 sm:px-6 lg:px-10 pt-6 pb-2">
         <div className="relative overflow-hidden rounded-[28px] bg-white min-h-[300px] lg:min-h-[440px] flex items-center">

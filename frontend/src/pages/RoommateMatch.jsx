@@ -95,7 +95,7 @@ export default function RoommateMatch() {
   };
 
   return (
-    <div className="px-4 sm:px-6 lg:px-10 py-6 pb-16">
+    <div className="mx-auto max-w-6xl w-full px-4 sm:px-6 lg:px-10 py-8 pb-16">
       <h1 className="font-serif text-3xl mb-1">Roommate Match</h1>
       <p className="text-sm text-muted-foreground mb-6">Tell us about yourself and let AI find your top 3 compatible roommates.</p>
 

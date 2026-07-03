@@ -96,30 +96,34 @@ export default function LeaseAnalyzer() {
   };
 
   return (
-    <div className="px-4 sm:px-6 lg:px-10 py-6 pb-16">
-      <h1 className="font-serif text-3xl mb-1">AI Lease Analyzer</h1>
-      <p className="text-sm text-muted-foreground mb-6">Upload a lease PDF or paste the text - AI flags risks and explains every clause.</p>
+    <div className="mx-auto max-w-5xl w-full px-4 sm:px-6 lg:px-10 py-8 pb-16">
+      <div className="mb-8">
+        <h1 className="font-serif text-3xl mb-1 text-[#1a1035]">AI Lease Analyzer</h1>
+        <p className="text-sm text-muted-foreground">Upload a lease PDF or paste the text — AI flags risks and explains every clause.</p>
+      </div>
 
       {!analysis && (
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 max-w-4xl">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <div
             onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
             onDragLeave={() => setDragOver(false)}
             onDrop={handleDrop}
             onClick={() => fileInputRef.current?.click()}
-            className={`rounded-2xl border-2 border-dashed p-8 text-center cursor-pointer transition-colors ${dragOver ? "border-[#7c3aed] bg-[var(--accent)]" : "hover:bg-secondary"}`}
+            className={`rounded-2xl border-2 border-dashed p-10 text-center cursor-pointer transition-colors ${dragOver ? "border-[#7c3aed] bg-[#f3eefe]" : "border-[#eee9fb] bg-white hover:bg-[#faf8ff]"}`}
             data-testid="lease-analyzer-dropzone"
           >
-            <Upload className="h-8 w-8 mx-auto mb-3 text-muted-foreground" />
-            <p className="text-sm font-medium mb-1">Drag & drop your lease PDF</p>
+            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#f3eefe] mx-auto mb-4">
+              <Upload className="h-6 w-6 text-[#7c3aed]" />
+            </div>
+            <p className="text-sm font-medium mb-1 text-[#1a1035]">Drag & drop your lease PDF</p>
             <p className="text-xs text-muted-foreground">or click to browse</p>
             <input ref={fileInputRef} type="file" accept="application/pdf" hidden onChange={(e) => e.target.files?.[0] && analyzeFromPdf(e.target.files[0])} data-testid="lease-analyzer-file-input" />
           </div>
 
-          <div className="rounded-2xl border p-5">
-            <p className="text-sm font-medium mb-2">Or paste lease text</p>
-            <Textarea data-testid="lease-analyzer-text-input" value={pastedText} onChange={(e) => setPastedText(e.target.value)} rows={7} placeholder="Paste your lease agreement text here..." className="mb-3" />
-            <Button data-testid="lease-analyzer-analyze-text-button" onClick={() => analyzeFromText(pastedText)} disabled={analyzing || !pastedText.trim()} className="w-full bg-[#7c3aed] hover:bg-[#6d28d9]">
+          <div className="rounded-2xl border border-[#eee9fb] bg-white p-6 shadow-[var(--shadow-soft)]">
+            <p className="text-sm font-medium mb-3 text-[#1a1035]">Or paste lease text</p>
+            <Textarea data-testid="lease-analyzer-text-input" value={pastedText} onChange={(e) => setPastedText(e.target.value)} rows={8} placeholder="Paste your lease agreement text here..." className="mb-4 bg-[#faf8ff] border-[#eee9fb]" />
+            <Button data-testid="lease-analyzer-analyze-text-button" onClick={() => analyzeFromText(pastedText)} disabled={analyzing || !pastedText.trim()} className="w-full bg-gradient-to-r from-[#7c3aed] to-[#a855f7] hover:opacity-90 shadow-md shadow-[#7c3aed]/25">
               {analyzing ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null} Analyze Lease
             </Button>
           </div>

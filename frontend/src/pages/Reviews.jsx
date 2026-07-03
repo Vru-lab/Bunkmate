@@ -18,7 +18,7 @@ export default function Reviews() {
   }, []);
 
   return (
-    <div className="px-4 sm:px-6 lg:px-10 py-6 pb-16 max-w-3xl">
+    <div className="mx-auto max-w-6xl w-full px-4 sm:px-6 lg:px-10 py-8 pb-16 max-w-3xl">
       <h1 className="font-serif text-3xl mb-1">Reviews</h1>
       <p className="text-sm text-muted-foreground mb-6">Reviews you've written and reviews on your listings.</p>
 
