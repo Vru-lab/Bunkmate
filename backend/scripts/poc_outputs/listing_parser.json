@@ -1,0 +1,27 @@
+{
+  "title": "Summer Sublet in Allston",
+  "listing_type": "sublet",
+  "price": 950,
+  "security_deposit": null,
+  "address": "45 Linden St",
+  "city": "Allston",
+  "state": "MA",
+  "zip": "02134",
+  "bedrooms": 1,
+  "bathrooms": 1,
+  "available_from": "2024-06-01",
+  "available_to": "2024-08-31",
+  "amenities": [
+    "laundry",
+    "wifi",
+    "utilities included"
+  ],
+  "community_tags": [
+    "non-smoker",
+    "chill",
+    "clean"
+  ],
+  "kitchen_type": "veg_only",
+  "gender_preference": "female",
+  "description": "Summer sublet in Allston. Room available in a 2 bed 1 bath apartment from June 1st through August 31st. $950/month includes utilities. Building has laundry and wifi. Looking for a chill non-smoker who respects a vegetarian kitchen and keeps things clean."
+}

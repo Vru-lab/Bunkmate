@@ -1,0 +1,61 @@
+{
+  "red_flags": [
+    {
+      "clause": "Security Deposit: $5,700 (non-refundable under any circumstances)",
+      "risk_level": "high",
+      "explanation": "Non-refundable security deposits are illegal in most states. Security deposits must be refundable minus legitimate deductions for damages beyond normal wear and tear. This clause violates tenant protection laws in most jurisdictions and represents a $5,700 financial risk."
+    },
+    {
+      "clause": "Landlord may enter the unit at any time without prior notice for inspection purposes",
+      "risk_level": "high",
+      "explanation": "This violates tenant privacy rights. Most states require 24-48 hours written notice except for emergencies. Landlord entry without notice is typically illegal and denies you quiet enjoyment of your home."
+    },
+    {
+      "clause": "Tenant is responsible for all repairs regardless of cause, including structural issues",
+      "risk_level": "high",
+      "explanation": "This is likely unenforceable. Landlords are legally required to maintain habitable conditions and handle structural repairs. This clause attempts to shift legally-mandated landlord responsibilities onto you, potentially costing thousands in roof, foundation, or major system repairs."
+    },
+    {
+      "clause": "Late fee of $200 per day applies after the 1st of the month",
+      "risk_level": "high",
+      "explanation": "Excessive and likely illegal. A $200/day late fee equals $6,000/month, more than double the rent. Most states cap late fees at 5-10% of monthly rent ($142-$285). This could result in $1,400 in fees for being one week late."
+    },
+    {
+      "clause": "Automatic lease renewal unless written notice is given 120 days in advance",
+      "risk_level": "medium",
+      "explanation": "120 days (4 months) notice is excessive. Standard is 30-60 days. This locks you in early and makes it difficult to move, forcing you to decide on renewal before you know your plans or have seen other available apartments."
+    }
+  ],
+  "clause_explanations": [
+    {
+      "clause": "Monthly Rent: $2,850",
+      "plain_english": "You pay $2,850 every month for rent."
+    },
+    {
+      "clause": "Security Deposit: $5,700 (non-refundable under any circumstances)",
+      "plain_english": "You must pay $5,700 upfront that the landlord claims you will never get back, even if you leave the apartment in perfect condition. This is illegal in most places."
+    },
+    {
+      "clause": "Automatic lease renewal unless written notice is given 120 days in advance",
+      "plain_english": "If you don't give written notice 4 months before your lease ends, it automatically renews for another year without your active agreement."
+    },
+    {
+      "clause": "Landlord may enter the unit at any time without prior notice for inspection purposes",
+      "plain_english": "The landlord can walk into your apartment whenever they want without telling you first, claiming it's for inspections."
+    },
+    {
+      "clause": "Tenant is responsible for all repairs regardless of cause, including structural issues",
+      "plain_english": "You must pay for every repair needed in the apartment, even major problems like roof leaks, foundation cracks, or broken heating systems that are normally the landlord's responsibility."
+    },
+    {
+      "clause": "Late fee of $200 per day applies after the 1st of the month",
+      "plain_english": "If rent isn't paid by the 1st of the month, you owe an additional $200 for each day it's late. Being 5 days late would add $1,000 to what you owe."
+    }
+  ],
+  "market_comparison": {
+    "stated_rent": 2850,
+    "estimated_market_rent": 2850,
+    "verdict": "Rent amount appears market-appropriate, but the lease terms are predatory and contain multiple illegal clauses that create extreme financial risk far exceeding any rent savings."
+  },
+  "overall_risk_score": 95
+}

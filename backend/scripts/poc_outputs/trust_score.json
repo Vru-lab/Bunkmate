@@ -1,0 +1,17 @@
+{
+  "trust_score": 72,
+  "reasons": [
+    "Price of $2450 is reasonable for a 2BR near Boston University and matches typical market rates for that area",
+    "Address on Commonwealth Avenue is a real street near BU campus, approximately 0.6 miles checks out geographically",
+    "Poster is a verified student which adds credibility for peer-to-peer student housing",
+    "5 images provided suggests transparency, though authenticity cannot be verified without image analysis",
+    "Description includes realistic amenities common in Boston student rentals",
+    "Potential concern: 'Available immediately' and 'flexible lease terms' can sometimes indicate urgency tactics",
+    "Potential concern: No landlord verification data provided in listing",
+    "Warning: Poster being a student rather than verified landlord may indicate sublease situation - requires additional verification of subletting permissions"
+  ],
+  "verified_landlord": false,
+  "images_authentic": null,
+  "rent_matches_market": true,
+  "address_verified": true
+}
