@@ -141,10 +141,6 @@ export default function Home() {
                 WebkitMaskImage: "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.55) 20%, black 42%)",
               }}
             />
-            <div className="absolute bottom-8 right-8 rounded-xl bg-white/95 backdrop-blur px-3.5 py-2.5 shadow-lg">
-              <p className="text-[10px] text-muted-foreground mb-0.5">AI Match Score</p>
-              <p className="flex items-center gap-1.5 font-serif text-xl text-[#1a1035]">96% <TrendingUp className="h-4 w-4 text-[#22c55e]" /></p>
-            </div>
           </div>
 
           <div className="relative z-10 w-full lg:max-w-[46%] px-6 sm:px-8 lg:pl-10 py-8 lg:py-0">

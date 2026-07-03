@@ -29,7 +29,7 @@ class SignupBody(BaseModel):
     name: str
     email: EmailStr
     password: str
-    university: str
+    university: str | None = None
 
 
 class LoginBody(BaseModel):
@@ -61,7 +61,7 @@ async def signup(body: SignupBody):
         "name": body.name.strip(),
         "email": body.email.lower(),
         "password_hash": hash_password(body.password),
-        "university": body.university,
+        "university": body.university or "",
         "is_student_verified": verified,
         "verification_status": "verified" if verified else "unverified",
         "is_admin": False,

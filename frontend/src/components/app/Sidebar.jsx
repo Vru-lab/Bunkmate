@@ -64,14 +64,14 @@ export const Sidebar = ({ onNavigate, collapsed = false, onToggle }) => {
               <Home className="h-4 w-4 text-white" />
             </div>
           )}
-          {onToggle && (
+          {!collapsed && onToggle && (
             <button
               onClick={onToggle}
               data-testid="sidebar-toggle-button"
-              aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-              className={`hidden lg:flex h-7 w-7 items-center justify-center rounded-lg text-white/70 hover:bg-white/10 hover:text-white transition-colors ${collapsed ? "mt-3 mx-auto absolute -right-3 top-6 bg-[#120c22] ring-1 ring-white/10" : ""}`}
+              aria-label="Collapse sidebar"
+              className="hidden lg:flex h-7 w-7 items-center justify-center rounded-lg text-white/70 hover:bg-white/10 hover:text-white transition-colors"
             >
-              {collapsed ? <Menu className="h-4 w-4" /> : <ChevronLeft className="h-4 w-4" />}
+              <ChevronLeft className="h-4 w-4" />
             </button>
           )}
         </div>

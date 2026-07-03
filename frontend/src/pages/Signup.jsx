@@ -67,11 +67,12 @@ export default function Signup() {
     [password]
   );
   const allPasswordValid = passwordChecks.every((c) => c.pass);
-  const canSubmit = name.trim() && email.trim() && university && allPasswordValid;
+  const universityRequired = verificationLevel === "student";
+  const canSubmit = name.trim() && email.trim() && (!universityRequired || university) && allPasswordValid;
 
   const submit = async (e) => {
     e.preventDefault();
-    if (!university) { toast.error("Please select your university"); return; }
+    if (universityRequired && !university) { toast.error("Please select your university"); return; }
     if (!allPasswordValid) { toast.error("Password does not meet all requirements"); return; }
     setLoading(true);
     try {
@@ -122,10 +123,10 @@ export default function Signup() {
               </div>
 
               <div className="space-y-1.5">
-                <Label>University</Label>
+                <Label>University {universityRequired ? "" : <span className="text-muted-foreground font-normal">(optional)</span>}</Label>
                 <Select value={university} onValueChange={setUniversity}>
                   <SelectTrigger data-testid="signup-university-select" className="h-11 bg-white">
-                    <SelectValue placeholder="Select your university" />
+                    <SelectValue placeholder={universityRequired ? "Select your university" : "Select if applicable"} />
                   </SelectTrigger>
                   <SelectContent>
                     {UNIVERSITIES.map((u) => (
