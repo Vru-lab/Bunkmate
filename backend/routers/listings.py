@@ -124,6 +124,8 @@ async def create_listing(body: ListingBody, current_user=Depends(get_current_use
     listing["id"] = str(uuid.uuid4())
     listing["owner_id"] = current_user["id"]
     listing["owner_name"] = current_user["name"]
+    listing["owner_verification_status"] = current_user.get("verification_status", "unverified")
+    listing["owner_is_student_verified"] = bool(current_user.get("is_student_verified"))
     listing["status"] = "active"
     listing["is_urgent"] = listing["listing_type"] == "lease_takeover"
     listing["distance_from_campus"] = round(random.uniform(0.2, 3.2), 1)
