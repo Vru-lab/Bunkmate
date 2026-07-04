@@ -111,9 +111,12 @@ export default function Browse() {
 
   return (
     <div className="mx-auto max-w-7xl w-full px-4 sm:px-6 lg:px-10 py-8 pb-16">
-      <div className="mb-6">
-        <h1 className="font-serif text-3xl mb-1">Browse Listings</h1>
-        <p className="text-sm text-muted-foreground">Find your next home from {listings?.length ?? "..."} verified listings.</p>
+      <div className="mb-8">
+        <span className="inline-block text-[11px] font-semibold tracking-[0.2em] text-[#7c3aed] mb-3">— {listings?.length ?? "..."} VERIFIED LISTINGS</span>
+        <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl text-[#1a1035] mb-3 tracking-tight leading-[1.02]">
+          Browse <span className="italic text-[#7c3aed]">listings</span>
+        </h1>
+        <p className="text-muted-foreground text-lg">Find your next home from vetted student hosts across campus.</p>
       </div>
 
       {/* Search + Filter dropdown row */}

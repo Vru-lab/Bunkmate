@@ -98,7 +98,7 @@ export default function LeaseAnalyzer() {
   return (
     <div className="mx-auto max-w-5xl w-full px-4 sm:px-6 lg:px-10 py-8 pb-16">
       <div className="mb-8">
-        <h1 className="font-serif text-3xl mb-1 text-[#1a1035]">AI Lease Analyzer</h1>
+        <h1 className="font-serif text-4xl sm:text-5xl mb-2 text-[#1a1035] tracking-tight leading-tight">AI Lease Analyzer</h1>
         <p className="text-sm text-muted-foreground">Upload a lease PDF or paste the text — AI flags risks and explains every clause.</p>
       </div>
 

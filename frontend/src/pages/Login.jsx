@@ -44,7 +44,7 @@ export default function Login() {
           </div>
 
           <div className="max-w-md">
-            <h1 className="font-serif text-4xl font-semibold text-[#1a1035] mb-2">Welcome back</h1>
+            <h1 className="font-serif text-5xl sm:text-6xl text-[#1a1035] mb-3 tracking-tight leading-[1.02]">Welcome <span className="italic text-[#7c3aed]">back</span></h1>
             <p className="text-sm text-muted-foreground mb-8">Log in to continue your search.</p>
 
             <form onSubmit={submit} className="space-y-5">

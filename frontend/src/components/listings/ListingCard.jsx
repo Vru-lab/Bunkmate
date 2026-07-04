@@ -99,7 +99,7 @@ export const ListingCard = ({ listing, isSaved, onToggleSave, showMatchScore = f
       <div className="p-4 flex-1 flex flex-col">
         <div className="flex items-start justify-between gap-2">
           <Link to={`/listing/${listing.id}`}>
-            <h3 className="font-serif text-lg leading-tight line-clamp-1 hover:text-[#7c3aed] transition-colors">
+            <h3 className="font-serif text-xl leading-tight line-clamp-1 hover:text-[#7c3aed] transition-colors tracking-tight">
               {listing.title}
             </h3>
           </Link>
@@ -121,7 +121,7 @@ export const ListingCard = ({ listing, isSaved, onToggleSave, showMatchScore = f
         </div>
         <div className="mt-3 flex items-baseline justify-between">
           <div>
-            <span className="font-serif text-xl">${Number(listing.price).toLocaleString()}</span>
+            <span className="font-serif text-2xl tracking-tight">${Number(listing.price).toLocaleString()}</span>
             <span className="text-sm text-muted-foreground"> /month</span>
           </div>
         </div>

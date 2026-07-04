@@ -79,7 +79,7 @@ export default function Messages() {
   return (
     <div className="mx-auto max-w-7xl w-full px-4 sm:px-6 lg:px-10 py-8 pb-8" data-testid="messages-page">
       <div className="mb-4">
-        <h1 className="font-serif text-3xl mb-1">Messages</h1>
+        <h1 className="font-serif text-4xl sm:text-5xl mb-2 tracking-tight leading-tight">Messages</h1>
         <p className="text-sm text-muted-foreground">Chat with hosts and potential roommates.</p>
       </div>
 

@@ -113,7 +113,7 @@ export default function Signup() {
           </div>
 
           <div className="max-w-md">
-            <h1 className="font-serif text-4xl font-semibold text-[#1a1035] mb-2">Join Bunkmate</h1>
+            <h1 className="font-serif text-5xl sm:text-6xl text-[#1a1035] mb-3 tracking-tight leading-[1.02]">Join <span className="italic text-[#7c3aed]">Bunkmate</span></h1>
             <p className="text-sm text-muted-foreground mb-8">Get verified in seconds. Built exclusively for students.</p>
 
             <form onSubmit={submit} className="space-y-5">

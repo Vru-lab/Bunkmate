@@ -22,7 +22,7 @@ export default function Wallet() {
   return (
     <div className="mx-auto max-w-2xl w-full px-4 sm:px-6 lg:px-10 py-8 pb-16">
       <div className="mb-8">
-        <h1 className="font-serif text-3xl mb-1 text-[#1a1035]">Wallet</h1>
+        <h1 className="font-serif text-4xl sm:text-5xl mb-2 text-[#1a1035] tracking-tight leading-tight">Wallet</h1>
         <p className="text-sm text-muted-foreground">Track your rewards and refer friends to earn more.</p>
       </div>
 

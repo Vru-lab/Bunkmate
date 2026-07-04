@@ -185,11 +185,11 @@ export default function Home() {
           </div>
 
           <div className="relative z-10 w-full lg:max-w-[46%] px-6 sm:px-8 lg:pl-10 py-8 lg:py-0">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#f3eefe] px-3 py-1 text-xs font-semibold tracking-wide text-[#7c3aed] mb-5">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#f3eefe] px-3 py-1 text-xs font-semibold tracking-[0.14em] text-[#7c3aed] mb-5">
               <span className="h-1.5 w-1.5 rounded-full bg-[#22c55e]" /> AI-POWERED RELOCATION
             </span>
-            <h1 className="font-serif text-4xl sm:text-5xl leading-[1.08] mb-4 text-[#1a1035]">
-              Your next move,<br />perfectly <span className="bg-gradient-to-r from-[#7c3aed] to-[#a855f7] bg-clip-text text-transparent">matched.</span>
+            <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl leading-[1.02] mb-5 text-[#1a1035] tracking-tight">
+              Your next move,<br />perfectly <span className="bg-gradient-to-r from-[#7c3aed] to-[#a855f7] bg-clip-text text-transparent italic">matched.</span>
             </h1>
             <p className="text-muted-foreground mb-7 max-w-md">Find homes, roommates, rides and more — all in one intelligent platform.</p>
 
@@ -235,14 +235,20 @@ export default function Home() {
       </section>
 
       {/* 4-CARD INFO SECTION */}
-      <section className="px-4 sm:px-6 lg:px-10 py-10" data-testid="home-info-cards-section">
+      <section className="px-4 sm:px-6 lg:px-10 py-14" data-testid="home-info-cards-section">
+        <div className="mb-8">
+          <span className="inline-block text-[11px] font-semibold tracking-[0.2em] text-[#7c3aed] mb-3">— HOW BUNKMATE WORKS</span>
+          <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-[#1a1035] tracking-tight leading-[1.05] max-w-3xl">
+            Verified housing near campus, <span className="italic text-[#7c3aed]">from verified students.</span>
+          </h2>
+        </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {INFO_CARDS.map((c) => (
             <div key={c.title} className={`rounded-2xl ${c.tint} p-6 flex flex-col`} data-testid={`home-info-card-${c.title.toLowerCase().replace(/\s+/g, "-")}`}>
               <div className={`flex h-11 w-11 items-center justify-center rounded-xl ${c.iconBg} mb-4 shadow-md shadow-[#7c3aed]/20`}>
                 <c.icon className="h-5 w-5 text-white" />
               </div>
-              <h3 className="font-serif text-lg mb-2 text-[#1a1035]">{c.title}</h3>
+              <h3 className="font-serif text-2xl mb-2 text-[#1a1035] leading-tight">{c.title}</h3>
               <p className="text-sm text-[#4b4560] leading-relaxed">{c.body}</p>
             </div>
           ))}
@@ -250,12 +256,13 @@ export default function Home() {
       </section>
 
       {/* WHY BUNKMATE IS DIFFERENT */}
-      <section className="px-4 sm:px-6 lg:px-10 py-10" data-testid="home-why-different-section">
-        <div className="text-center mb-8 max-w-2xl mx-auto">
-          <h2 className="font-serif text-3xl sm:text-4xl text-[#1a1035] mb-2">
-            Not another Zillow. Not another Airbnb.
+      <section className="px-4 sm:px-6 lg:px-10 py-14" data-testid="home-why-different-section">
+        <div className="text-center mb-10 max-w-3xl mx-auto">
+          <span className="inline-block text-[11px] font-semibold tracking-[0.2em] text-[#7c3aed] mb-3">— WHY BUNKMATE</span>
+          <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-[#1a1035] tracking-tight leading-[1.05] mb-4">
+            Not another Zillow.<br /><span className="italic text-[#7c3aed]">Not another Airbnb.</span>
           </h2>
-          <p className="text-muted-foreground">Built specifically for verified students, not strangers.</p>
+          <p className="text-muted-foreground text-lg">Built specifically for verified students, not strangers.</p>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {WHY_DIFFERENT_CARDS.map((c) => (
@@ -267,7 +274,7 @@ export default function Home() {
               <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#f3eefe] mb-4">
                 <c.icon className="h-5 w-5 text-[#7c3aed]" />
               </div>
-              <h3 className="font-serif text-lg mb-2 text-[#1a1035] leading-snug">{c.title}</h3>
+              <h3 className="font-serif text-2xl mb-2 text-[#1a1035] leading-tight">{c.title}</h3>
               <p className="text-sm text-[#4b4560] leading-relaxed">{c.body}</p>
             </div>
           ))}
@@ -275,13 +282,18 @@ export default function Home() {
       </section>
 
       {/* TOP PICKS FOR YOU + AI ASSISTANT */}
-      <section className="px-4 sm:px-6 lg:px-10 py-8">
+      <section className="px-4 sm:px-6 lg:px-10 py-14">
         <div className="grid grid-cols-1 xl:grid-cols-[1fr_360px] gap-6 items-start">
           <div className="min-w-0">
-            <div className="flex items-center justify-between mb-4">
-              <h2 className="font-serif text-2xl flex items-center gap-2"><Flame className="h-5 w-5 text-[#f59e0b]" /> Top picks for you</h2>
-              <button onClick={() => navigate("/browse")} className="text-sm font-medium text-[#7c3aed] hover:underline inline-flex items-center gap-1" data-testid="home-see-all-listings">
-                See all <ArrowRight className="h-3.5 w-3.5" />
+            <div className="flex items-end justify-between mb-6">
+              <div>
+                <span className="inline-block text-[11px] font-semibold tracking-[0.2em] text-[#e11d48] mb-3">— FEATURED</span>
+                <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-[#1a1035] tracking-tight leading-[1.02]">
+                  Hand-picked <span className="italic">places to live</span>
+                </h2>
+              </div>
+              <button onClick={() => navigate("/browse")} className="text-sm font-medium text-[#7c3aed] hover:underline inline-flex items-center gap-1 shrink-0" data-testid="home-see-all-listings">
+                View all <ArrowRight className="h-3.5 w-3.5" />
               </button>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
