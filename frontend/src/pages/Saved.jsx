@@ -33,8 +33,11 @@ export default function Saved() {
 
   return (
     <div className="mx-auto max-w-6xl w-full px-4 sm:px-6 lg:px-10 py-8 pb-16">
-      <h1 className="font-serif text-3xl mb-1">Saved Listings</h1>
-      <p className="text-sm text-muted-foreground mb-6">Places you've bookmarked for later.</p>
+      <div className="mb-8">
+        <span className="inline-block text-[11px] font-semibold tracking-[0.2em] text-[#7c3aed] mb-3">— YOUR BOOKMARKS</span>
+        <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl text-[#1a1035] mb-3 tracking-tight leading-[1.02]">Saved <span className="italic text-[#7c3aed]">listings</span></h1>
+        <p className="text-muted-foreground text-lg">Places you{'\u2019'}ve bookmarked for later.</p>
+      </div>
 
       {listings === null && (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">

@@ -78,9 +78,10 @@ export default function Messages() {
 
   return (
     <div className="mx-auto max-w-7xl w-full px-4 sm:px-6 lg:px-10 py-8 pb-8" data-testid="messages-page">
-      <div className="mb-4">
-        <h1 className="font-serif text-4xl sm:text-5xl mb-2 tracking-tight leading-tight">Messages</h1>
-        <p className="text-sm text-muted-foreground">Chat with hosts and potential roommates.</p>
+      <div className="mb-6">
+        <span className="inline-block text-[11px] font-semibold tracking-[0.2em] text-[#7c3aed] mb-3">— YOUR INBOX</span>
+        <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl text-[#1a1035] mb-3 tracking-tight leading-[1.02]">Your <span className="italic text-[#7c3aed]">messages</span></h1>
+        <p className="text-muted-foreground text-lg">Chat with hosts and potential roommates.</p>
       </div>
 
       <div className="rounded-2xl border bg-white shadow-[var(--shadow-soft)] overflow-hidden grid grid-cols-1 md:grid-cols-[320px_1fr]" style={{ minHeight: "70vh" }}>

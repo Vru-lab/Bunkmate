@@ -37,11 +37,14 @@ export default function MyListings() {
 
   return (
     <div className="mx-auto max-w-6xl w-full px-4 sm:px-6 lg:px-10 py-8 pb-16">
-      <div className="flex items-center justify-between mb-1">
-        <h1 className="font-serif text-3xl">My Listings</h1>
-        <Link to="/post-listing"><Button className="bg-[#7c3aed] hover:bg-[#6d28d9]" data-testid="my-listings-new-button"><Plus className="h-4 w-4 mr-1.5" /> New listing</Button></Link>
+      <div className="flex items-end justify-between gap-4 mb-8">
+        <div>
+          <span className="inline-block text-[11px] font-semibold tracking-[0.2em] text-[#7c3aed] mb-3">— YOUR POSTS</span>
+          <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl text-[#1a1035] mb-3 tracking-tight leading-[1.02]">My <span className="italic text-[#7c3aed]">listings</span></h1>
+          <p className="text-muted-foreground text-lg">Manage the listings you{'\u2019'}ve posted.</p>
+        </div>
+        <Link to="/post-listing"><Button className="bg-gradient-to-r from-[#7c3aed] to-[#a855f7] hover:opacity-90 shadow-md shadow-[#7c3aed]/25 shrink-0" data-testid="my-listings-new-button"><Plus className="h-4 w-4 mr-1.5" /> New listing</Button></Link>
       </div>
-      <p className="text-sm text-muted-foreground mb-6">Manage the listings you've posted.</p>
 
       {listings === null && <Skeleton className="h-20 rounded-xl mb-3" />}
       {listings?.length === 0 && (

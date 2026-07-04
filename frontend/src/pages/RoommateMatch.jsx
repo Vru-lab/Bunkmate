@@ -96,8 +96,11 @@ export default function RoommateMatch() {
 
   return (
     <div className="mx-auto max-w-6xl w-full px-4 sm:px-6 lg:px-10 py-8 pb-16">
-      <h1 className="font-serif text-3xl mb-1">Roommate Match</h1>
-      <p className="text-sm text-muted-foreground mb-6">Tell us about yourself and let AI find your top 3 compatible roommates.</p>
+      <div className="mb-8">
+        <span className="inline-block text-[11px] font-semibold tracking-[0.2em] text-[#7c3aed] mb-3">— FIND YOUR PEOPLE</span>
+        <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl text-[#1a1035] mb-3 tracking-tight leading-[1.02]">Roommate <span className="italic text-[#7c3aed]">match</span></h1>
+        <p className="text-muted-foreground text-lg">Tell us about yourself and let AI find your top 3 compatible roommates.</p>
+      </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-[420px_1fr] gap-8">
         <form onSubmit={submit} className="space-y-4 rounded-2xl border bg-white p-5 h-fit">

@@ -52,8 +52,9 @@ export default function Settings() {
   return (
     <div className="mx-auto max-w-2xl w-full px-4 sm:px-6 lg:px-10 py-8 pb-16" data-testid="settings-page">
       <div className="mb-8">
-        <h1 className="font-serif text-4xl sm:text-5xl mb-2 text-[#1a1035] tracking-tight leading-tight">Settings</h1>
-        <p className="text-sm text-muted-foreground">Manage your profile and account.</p>
+        <span className="inline-block text-[11px] font-semibold tracking-[0.2em] text-[#7c3aed] mb-3">— ACCOUNT</span>
+        <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl text-[#1a1035] mb-3 tracking-tight leading-[1.02]">Your <span className="italic text-[#7c3aed]">settings</span></h1>
+        <p className="text-muted-foreground text-lg">Manage your profile and account.</p>
       </div>
 
       <div className="rounded-2xl border border-[#eee9fb] bg-gradient-to-br from-[#f5f0ff] via-white to-[#faf8ff] p-6 mb-6 flex items-center gap-4 shadow-[var(--shadow-soft)]">
