@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Heart, Bed, Bath, MapPin, Zap, KeyRound, DoorOpen, Home as HomeIcon, Warehouse, Building2 } from "lucide-react";
+import { Heart, Bed, Bath, MapPin, Zap, KeyRound, DoorOpen, Home as HomeIcon, Warehouse, Building2, BadgeCheck, ShieldCheck, ShieldAlert } from "lucide-react";
 import { MatchScoreBadge } from "@/components/listings/MatchScoreBadge";
 
 const TYPE_META = {
@@ -16,6 +16,33 @@ const KITCHEN_META = {
   both: { label: "Both kitchens", emoji: "🍽️" },
 };
 
+const OWNER_TRUST_META = {
+  student: {
+    label: "Student verified",
+    icon: BadgeCheck,
+    className: "bg-[#dcfce7] text-[#166534] ring-[rgba(34,197,94,0.25)]",
+    iconClass: "text-[#16a34a]",
+  },
+  id: {
+    label: "ID verified",
+    icon: ShieldCheck,
+    className: "bg-[#e0e7ff] text-[#3730a3] ring-[rgba(79,70,229,0.25)]",
+    iconClass: "text-[#4f46e5]",
+  },
+  unverified: {
+    label: "Unverified",
+    icon: ShieldAlert,
+    className: "bg-[#fef3c7] text-[#92400e] ring-[rgba(245,158,11,0.25)]",
+    iconClass: "text-[#d97706]",
+  },
+};
+
+function getOwnerTrust(listing) {
+  if (listing.owner_is_student_verified) return OWNER_TRUST_META.student;
+  if (listing.owner_verification_status === "verified") return OWNER_TRUST_META.id;
+  return OWNER_TRUST_META.unverified;
+}
+
 export const ListingCard = ({ listing, isSaved, onToggleSave, showMatchScore = false, currentUserId }) => {
   const score = showMatchScore ? listing.ai_match_score : listing.trust_score;
   const photo = (listing.photos && listing.photos[0]) || "https://images.unsplash.com/photo-1536376072261-38c75010e6c9?crop=entropy&cs=srgb&fm=jpg&ixlib=rb-4.1.0&q=85";
@@ -24,6 +51,7 @@ export const ListingCard = ({ listing, isSaved, onToggleSave, showMatchScore = f
   const isOwner = currentUserId && listing.owner_id === currentUserId;
   const kitchen = KITCHEN_META[listing.kitchen_type];
   const communityTag = (listing.community_tags && listing.community_tags[0]) || null;
+  const ownerTrust = getOwnerTrust(listing);
 
   return (
     <div
@@ -101,13 +129,19 @@ export const ListingCard = ({ listing, isSaved, onToggleSave, showMatchScore = f
           <span className="inline-flex items-center gap-1"><Bed className="h-3.5 w-3.5" />{listing.bedrooms} Bed{listing.bedrooms !== 1 ? "s" : ""}</span>
           <span className="inline-flex items-center gap-1"><Bath className="h-3.5 w-3.5" />{listing.bathrooms} Bath{listing.bathrooms !== 1 ? "s" : ""}</span>
         </div>
-        {communityTag && (
-          <div className="mt-3">
+        <div className="mt-3 flex flex-wrap items-center gap-1.5">
+          <span
+            data-testid={`listing-card-owner-trust-${listing.id}`}
+            className={`inline-flex items-center gap-1 rounded-full px-2 py-1 text-[10px] font-semibold ring-1 ${ownerTrust.className}`}
+          >
+            <ownerTrust.icon className={`h-3 w-3 ${ownerTrust.iconClass}`} /> {ownerTrust.label}
+          </span>
+          {communityTag && (
             <span className="inline-flex items-center rounded-full bg-[#f3eefe] px-2.5 py-1 text-[11px] font-medium text-[#7c3aed] ring-1 ring-[rgba(124,58,237,0.15)]">
               {communityTag}
             </span>
-          </div>
-        )}
+          )}
+        </div>
       </div>
     </div>
   );

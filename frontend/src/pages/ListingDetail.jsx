@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import {
-  MapPin, Bed, Bath, CalendarDays, ShieldCheck, CheckCircle2, XCircle, Star, Heart, Loader2, ArrowLeft, Share2,
+  MapPin, Bed, Bath, CalendarDays, ShieldCheck, CheckCircle2, XCircle, Star, Heart, Loader2, ArrowLeft, Share2, BadgeCheck,
 } from "lucide-react";
 import api from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
@@ -167,6 +167,25 @@ export default function ListingDetail() {
                 <span className="inline-flex items-center gap-1"><Bath className="h-4 w-4 text-[#7c3aed]" /> {listing.bathrooms} Bath{listing.bathrooms !== 1 ? "s" : ""}</span>
                 <span className="inline-flex items-center gap-1"><ShieldCheck className="h-4 w-4 text-[#22c55e]" /> Verified</span>
               </div>
+              {(() => {
+                const s = listing.owner_verification_status;
+                const isSv = listing.owner_is_student_verified;
+                const meta = isSv
+                  ? { label: "Student verified", cls: "bg-[#dcfce7] text-[#166534] ring-[rgba(34,197,94,0.25)]" }
+                  : s === "verified"
+                  ? { label: "ID verified", cls: "bg-[#e0e7ff] text-[#3730a3] ring-[rgba(79,70,229,0.25)]" }
+                  : { label: "Unverified host", cls: "bg-[#fef3c7] text-[#92400e] ring-[rgba(245,158,11,0.25)]" };
+                return (
+                  <div className="mt-3">
+                    <span
+                      data-testid="listing-detail-owner-trust-badge"
+                      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ring-1 ${meta.cls}`}
+                    >
+                      <BadgeCheck className="h-3.5 w-3.5" /> Host: {meta.label}
+                    </span>
+                  </div>
+                );
+              })()}
             </div>
             <div className="flex items-center gap-2 shrink-0">
               <button
